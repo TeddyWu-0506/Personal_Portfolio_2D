@@ -214,7 +214,13 @@ body.doc{padding-top:var(--header-h);padding-bottom:0;overflow-x:clip}
 .scene--story .scene-pad{display:grid;gap:clamp(8px,1.4vh,14px);padding-block:clamp(10px,1.6vh,18px)}
 .scene--story .story{margin-top:0;padding:clamp(12px,1.9vh,20px) clamp(12px,2vw,26px) clamp(12px,1.8vh,18px)}
 .scene--story .story-kicker{margin-bottom:clamp(6px,1.1vh,12px)}
-.scene--story .story-grid{grid-template-rows:auto clamp(22px,3.4vh,36px) auto;gap:clamp(6px,1vh,12px) 8px}
+/* The home board's 3-row track template (middle row = the short arrow lane) is a
+   desktop-only layout. Left unscoped it outranks the <=900px single-column reset by
+   source order at equal specificity, so card 02 collapsed into the 28px arrow row on
+   phones. Gate it to the width where the 3-column board actually renders. */
+@media (min-width:901px){
+  .scene--story .story-grid{grid-template-rows:auto clamp(22px,3.4vh,36px) auto;gap:clamp(6px,1vh,12px) 8px}
+}
 .scene--story .sb-card{padding:clamp(9px,1.4vh,13px) 12px clamp(9px,1.3vh,12px)}
 .scene--story .sb-art{height:clamp(40px,6vh,58px)}
 .scene--story .sb-card p{margin-top:5px;margin-bottom:7px;line-height:1.6}

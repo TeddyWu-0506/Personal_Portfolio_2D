@@ -428,6 +428,10 @@ html.no-js .demo-input{border-right:0;border-bottom:1px solid var(--line-2)}
   .scene--work .sw-state{margin-left:10px}
   .grid6{border-left:0}
   .cell{border-left:1px solid var(--border)}
+  /* The contact watermark bleeds off-canvas on desktop by design, but `.ghost--contact`
+     hardcodes its font-size, so the `--ghost:0px` phone kill switch never applies and it
+     overlaps the body copy. Hide it below the fold-width instead. */
+  .ghost--contact{display:none}
 }
 
 /* identity: keep the CJK headline on exactly two lines, never orphan a char */
