@@ -481,3 +481,9 @@ body.doc{padding-top:var(--header-h);padding-bottom:0;overflow-x:clip}
 @media (max-width:480px){
   .id-eyebrow{letter-spacing:.01em;text-wrap:pretty}
 }
+
+/* Narrow phones: the doc-hero thesis is full-width and its 2nd sentence wrapped to a
+   1-char tail. A slightly smaller size lets each sentence sit on its own line. */
+@media (max-width:600px){
+  .doc-thesis{font-size:17px}
+}
