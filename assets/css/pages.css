@@ -475,3 +475,9 @@ body.doc{padding-top:var(--header-h);padding-bottom:0;overflow-x:clip}
   .qcapp .qc-step-label{font-size:11px}
   .qcapp .qc-step-connector{width:16px}
 }
+
+/* Mobile: the identity eyebrow is a long mono, wide-tracked line; on a phone it orphaned
+   "GUANGZHOU" onto its own line. Tighten tracking and let the browser avoid the orphan. */
+@media (max-width:480px){
+  .id-eyebrow{letter-spacing:.01em;text-wrap:pretty}
+}
