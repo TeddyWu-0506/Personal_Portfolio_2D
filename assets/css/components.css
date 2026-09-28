@@ -451,6 +451,23 @@ html.no-js .demo-input{border-right:0;border-bottom:1px solid var(--line-2)}
   .scene--identity .id-year{display:none}
 }
 
+/* Story + contact are the two tallest deck scenes. Identity/work/trajectory already
+   compress for short viewports; these two did not, so on a laptop-height window their
+   small overflow tripped deck.js contentFits() and dropped the whole page out of flip
+   mode into full-page scroll. Compress them on the same principle so flip mode holds
+   down to ~740px of viewport height. */
+@media (min-width:769px) and (max-height:860px){
+  .scene--story .scene-pad{padding-block:clamp(8px,1.3vh,16px);gap:clamp(6px,1.1vh,12px)}
+  .scene--story .sb-card{padding-block:clamp(7px,1.1vh,12px)}
+  .scene--story .sb-art{height:clamp(34px,5.2vh,52px)}
+  .scene--story .sb-card p{line-height:1.5;margin-block:clamp(4px,.8vh,8px)}
+  .scene--story .sb-launch{padding-block:clamp(12px,2vh,22px)}
+  .scene--contact .contact-pad{gap:clamp(14px,2.4vh,26px)}
+  .scene--contact .h2{font-size:clamp(38px,5.6vh,60px)}
+  .scene--contact .lede{line-height:1.6}
+  .scene--contact .contact-links{margin-top:clamp(8px,1.6vh,16px)}
+}
+
 /* ---- measured micro-interactions ---- */
 .btn{transition:background .22s ease,color .22s ease,border-color .22s ease,transform .22s ease}
 .btn--solid:hover{transform:translateY(-2px)}
