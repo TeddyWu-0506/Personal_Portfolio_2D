@@ -410,3 +410,68 @@ body.doc{padding-top:var(--header-h);padding-bottom:0;overflow-x:clip}
   transition:background .18s ease}
 .doc .res-row:hover{background:color-mix(in srgb,var(--signal-500) 7%,transparent)}
 .doc .res-row b{font-size:clamp(18px,2.1vw,26px);white-space:nowrap}
+
+/* ============ MOBILE · QC CONSOLE REFLOW (<=760px) ============
+   The QC demo is a desktop 3-column console (brand sidebar / main / config).
+   Crammed into a phone modal it collapses to vertical text and clipped panels.
+   Below the modal's usable width we restack it as one scrollable column:
+   header, a horizontal brand chip scroller, the main workspace, then config. */
+@media (max-width:760px){
+  .sb-modal{padding:0}
+  .sb-modal-panel{width:100%;height:100dvh;gap:0}
+  .sb-modal-bar{padding:10px 14px;gap:12px}
+  .sb-modal-bar .t{font-size:10px;letter-spacing:.08em;line-height:1.3;min-width:0;
+    overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+  .sb-modal-close{height:34px;padding:0 12px;flex:none}
+  .sb-modal .demo-host{height:auto;flex:1 1 auto;min-height:0;overflow:auto;-webkit-overflow-scrolling:touch;background:var(--qc-bg)}
+  .qcapp,.qcapp .qc-shell{height:auto;min-height:100%}
+  .qcapp .qc-appinner,.qcapp .qc-layout{
+    display:grid;grid-template-columns:1fr;
+    grid-template-rows:auto auto auto auto;
+    grid-template-areas:"header" "sidebar" "main" "config";
+    height:auto;min-height:100%;overflow:visible}
+  .qcapp .qc-appinner.qc-layout--no-config,.qcapp .qc-layout.qc-layout--no-config{
+    grid-template-columns:1fr;grid-template-areas:"header" "sidebar" "main"}
+  .qcapp .qc-top-nav{position:sticky;top:0}
+  .qcapp .qc-brand-sidebar{border-right:0;border-bottom:1px solid var(--qc-border);overflow:visible}
+  .qcapp .qc-brand-sidebar-header{display:none}
+  .qcapp .qc-brand-list{flex-direction:row;overflow-x:auto;overflow-y:hidden;gap:8px;
+    padding:10px 14px;-webkit-overflow-scrolling:touch}
+  .qcapp .qc-brand-item{width:auto;flex:0 0 auto}
+  .qcapp .qc-brand-cn{display:none}
+  .qcapp .qc-main-workspace{overflow:visible}
+  .qcapp .qc-main-workspace-left{max-height:none;overflow:visible}
+  .qcapp .qc-config-panel{border-left:0;border-top:1px solid var(--qc-border);overflow:visible}
+}
+
+/* Mobile QC: let the single column actually shrink to the viewport. The 1fr tracks
+   default to min-width:auto, so the fixed 450px doc-preview column and the dual
+   row layout forced the whole panel ~2500px wide. Stack the dual workspace and
+   zero out the min-widths. */
+@media (max-width:760px){
+  .qcapp .qc-appinner,.qcapp .qc-layout{max-width:100%}
+  .qcapp .qc-brand-sidebar,.qcapp .qc-main-workspace,.qcapp .qc-config-panel{min-width:0}
+  .qcapp .qc-main-workspace--dual{flex-direction:column}
+  .qcapp .qc-doc-preview-column{width:auto;flex-shrink:1;position:static;max-height:none}
+}
+
+/* Mobile QC top-nav: config is always shown below main, so the toggle is redundant.
+   Hide it, keep the guide compact, and stop the title from wrapping character-by-character. */
+@media (max-width:760px){
+  .qcapp .qc-top-nav{padding:0 12px;gap:8px}
+  .qcapp .qc-top-nav-left{min-width:0;flex:1}
+  .qcapp .qc-top-nav-title{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:15px}
+  .qcapp .qc-top-nav-title span{display:none}
+  .qcapp .qc-nav-toggle-btn{display:none}
+  .qcapp .qc-nav-guide-btn{white-space:nowrap;flex:none}
+}
+
+/* Mobile QC step indicator: centered + 48px gaps + 60px connectors overflowed a 390px
+   frame and got clipped both edges. Compact it to fit. */
+@media (max-width:760px){
+  .qcapp .qc-step-indicator{justify-content:flex-start;gap:10px;padding:12px 4px}
+  .qcapp .qc-step{gap:6px}
+  .qcapp .qc-step-number{width:24px;height:24px;font-size:12px}
+  .qcapp .qc-step-label{font-size:11px}
+  .qcapp .qc-step-connector{width:16px}
+}

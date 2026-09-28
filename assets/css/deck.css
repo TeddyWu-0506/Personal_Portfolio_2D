@@ -69,6 +69,9 @@ html.no-js .scene:first-child, .stage.is-vertical .scene:first-child{border-top:
 html.no-js .scene-body, .stage.is-vertical .scene-body{overflow:visible;min-height:0}
 .stage.is-vertical .scene{scroll-margin-top:var(--header-h)}
 .stage.is-vertical .veil{display:none}
+/* In vertical (scroll) mode the fixed rail floats over the page end; reserve its
+   height so the last scene's footer can scroll clear of it. */
+.stage.is-vertical{padding-bottom:calc(var(--rail-h) + env(safe-area-inset-bottom))}
 .stage.is-vertical .scene .resolve,.stage.is-vertical .scene .resolve-copy,
 .stage.is-vertical .scene .resolve-focus,.stage.is-vertical .scene .resolve-view{animation:none}
 
