@@ -534,3 +534,14 @@ body.doc{padding-top:var(--header-h);padding-bottom:0;overflow-x:clip}
   .qcapp .qc-doc-preview-column{width:auto;flex-shrink:1;position:static;max-height:none}
   .qcapp .qc-config-panel{border-left:0;border-top:1px solid var(--qc-border);overflow:visible;min-width:0}
 }
+
+/* Phones: even with cqw gaps the 3 nowrap labels + circles + connectors bottomed out
+   around ~330px, wider than a ~270-310px frame at <=430px, so the ends clipped.
+   Shrink the circles, labels, step gaps and connector minimums so all three steps fit. */
+@media (max-width:430px){
+  .qcapp .qc-step-indicator{gap:clamp(2px,1.8cqw,8px);padding-inline:0}
+  .qcapp .qc-step{gap:4px}
+  .qcapp .qc-step-number{width:17px;height:17px;font-size:10px}
+  .qcapp .qc-step-label{font-size:10px}
+  .qcapp .qc-step-connector{min-width:3px;flex-basis:10px}
+}
