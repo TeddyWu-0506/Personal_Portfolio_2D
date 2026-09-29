@@ -487,3 +487,50 @@ body.doc{padding-top:var(--header-h);padding-bottom:0;overflow-x:clip}
 @media (max-width:600px){
   .doc-thesis{font-size:17px}
 }
+
+/* ============ QC STEP INDICATOR: fit any container width ============
+   The console is embedded both in a full-width modal and in the work-page
+   7fr column (~700px), where the 3-col layout squeezes main to ~370px. The
+   stepper's fixed 48px gaps + 60px connectors overflowed and got clipped
+   centered at every one of those widths. Make .qcapp a size container and let
+   the stepper scale to ITS width, with a horizontal-scroll last resort. */
+.qcapp .qc-main-workspace{container-type:inline-size}
+.qcapp .qc-step-indicator{
+  gap:clamp(8px,5cqw,48px);
+  justify-content:center;
+  flex-wrap:nowrap;
+  overflow-x:auto;
+  scrollbar-width:none;
+  padding-inline:clamp(4px,2cqw,16px)}
+.qcapp .qc-step-indicator::-webkit-scrollbar{display:none}
+.qcapp .qc-step-indicator>div{flex:0 0 auto}
+.qcapp .qc-step{flex:0 0 auto}
+.qcapp .qc-step-connector{width:auto;flex:0 1 60px;min-width:12px}
+@media (max-width:760px){
+  /* single-column reflow already gives main the full width; keep the stepper compact */
+  .qcapp .qc-step-indicator{gap:clamp(8px,4cqw,16px)}
+}
+
+/* The QC console also embeds in the work-page column (~700px) where the viewport is
+   wide but the container is narrow, so the phone @media never fires and the 3-col
+   layout stays cramped. Re-run the single-column reflow off a container query keyed to
+   the app's OWN width, covering both the narrow modal and the narrow work embed. */
+.qcapp{container-type:inline-size;container-name:qc}
+@container qc (max-width:760px){
+  .qcapp .qc-appinner,.qcapp .qc-layout{
+    grid-template-columns:1fr;grid-template-rows:auto auto auto auto;
+    grid-template-areas:"header" "sidebar" "main" "config";
+    height:auto;min-height:100%;overflow:visible}
+  .qcapp .qc-appinner.qc-layout--no-config,.qcapp .qc-layout.qc-layout--no-config{
+    grid-template-columns:1fr;grid-template-areas:"header" "sidebar" "main"}
+  .qcapp .qc-brand-sidebar{border-right:0;border-bottom:1px solid var(--qc-border);overflow:visible;min-width:0}
+  .qcapp .qc-brand-sidebar-header{display:none}
+  .qcapp .qc-brand-list{flex-direction:row;overflow-x:auto;overflow-y:hidden;gap:8px;padding:10px 14px;-webkit-overflow-scrolling:touch}
+  .qcapp .qc-brand-item{width:auto;flex:0 0 auto}
+  .qcapp .qc-brand-cn{display:none}
+  .qcapp .qc-main-workspace{overflow:visible;min-width:0}
+  .qcapp .qc-main-workspace--dual{flex-direction:column}
+  .qcapp .qc-main-workspace-left{max-height:none;overflow:visible}
+  .qcapp .qc-doc-preview-column{width:auto;flex-shrink:1;position:static;max-height:none}
+  .qcapp .qc-config-panel{border-left:0;border-top:1px solid var(--qc-border);overflow:visible;min-width:0}
+}
