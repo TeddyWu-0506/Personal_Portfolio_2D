@@ -155,9 +155,10 @@ document.addEventListener('click', (e) => {
 const pdModal = document.getElementById('pd-modal');
 if (pdModal) {
   const pdOpen = document.getElementById('pd-open');
-  pdOpen.addEventListener('click', () => { pdModal.hidden = false; pdModal.querySelector('.pd-card').focus(); });
+  pdOpen.addEventListener('click', () => { pdModal.hidden = false; pdModal.querySelector('.pd-go').focus(); });
   pdModal.addEventListener('click', (e) => {
     if (e.target.closest('[data-pd-close]')) { pdModal.hidden = true; pdOpen.focus(); return; }
+    if (e.target.closest('.pd-detail')) return;   /* let the dossier link navigate on its own */
     const c = e.target.closest('[data-pd]');
     if (c) { pdModal.hidden = true;
       const t = document.querySelector('[data-demo-open][data-demo-product="' + c.dataset.pd + '"]');

@@ -301,7 +301,7 @@ body.doc{padding-top:var(--header-h);padding-bottom:0;overflow-x:clip}
 .pd-head h3 { margin: 0; font-size: clamp(19px, 2.4vw, 25px); color: var(--text-primary); font-weight: 650; }
 .pd-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
 .pd-card { text-align: left; background: var(--bg-page); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; padding: 0; cursor: pointer; color: var(--text-secondary); font: inherit; display: flex; flex-direction: column; transition: transform .2s, border-color .2s, box-shadow .2s; }
-.pd-card:hover, .pd-card:focus-visible { transform: translateY(-3px); border-color: var(--text-quiet); box-shadow: 0 16px 36px rgba(0,0,0,.28); }
+.pd-card:hover, .pd-card:focus-within { transform: translateY(-3px); border-color: var(--text-quiet); box-shadow: 0 16px 36px rgba(0,0,0,.28); }
 .pd-card img { width: 100%; height: auto; aspect-ratio: 16/9; object-fit: cover; object-position: top left; display: block; border-bottom: 1px solid var(--border); }
 .pd-body { padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
 .pd-body h4 { margin: 0; font-size: 16.5px; color: var(--text-primary); font-weight: 650; display: flex; align-items: baseline; gap: 9px; flex-wrap: wrap; }
@@ -309,7 +309,12 @@ body.doc{padding-top:var(--header-h);padding-bottom:0;overflow-x:clip}
 .pd-body p { margin: 0; font-size: 13px; line-height: 1.8; color: var(--text-secondary); }
 .pd-tags { display: flex; flex-wrap: wrap; gap: 7px; }
 .pd-tags span { font-family: var(--f-mono); font-size: 10.5px; letter-spacing: .04em; color: var(--text-quiet); border: 1px solid var(--border); border-radius: 999px; padding: 2px 9px; }
-.pd-go { margin-top: auto; font-size: 13px; color: var(--text-primary); font-weight: 600; display: inline-flex; gap: 6px; align-items: center; }
+.pd-actions { margin-top: auto; padding-top: 4px; display: flex; align-items: center; justify-content: space-between; gap: 10px 14px; flex-wrap: wrap; }
+.pd-go { font: inherit; background: none; border: 0; padding: 0; cursor: pointer; font-size: 13px; color: var(--text-primary); font-weight: 600; display: inline-flex; gap: 6px; align-items: center; }
+.pd-detail { font-size: 12.5px; font-weight: 600; color: var(--accent); display: inline-flex; gap: 5px; align-items: center; text-decoration: none; border-bottom: 1px solid transparent; padding: 2px 0; transition: border-color .18s; }
+.pd-detail:hover { border-bottom-color: currentColor; }
+.pd-detail b { font-weight: 400; transition: transform .18s; }
+.pd-detail:hover b { transform: translate(2px, -2px); }
 .pd-go b { font-weight: 400; transition: transform .18s; }
 .pd-card:hover .pd-go b { transform: translate(2px, -2px); }
 .pd-foot { margin: 18px 0 0; text-align: center; font-size: 12px; color: var(--text-quiet); }
