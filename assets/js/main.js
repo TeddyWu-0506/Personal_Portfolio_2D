@@ -36,9 +36,11 @@ function mountIn(root) {
 }
 
 /* ---- deck ---- */
-/* ---- fit-zoom: story board and trajectory tab panels scale to the
-   viewport instead of kicking the deck into vertical scroll ---- */
-const fitPads = [...document.querySelectorAll('.scene--story .scene-pad')];
+/* ---- fit-zoom: the work board scales to the viewport instead of kicking the
+   deck into vertical scroll. Deck mode is all-or-nothing - if any one scene
+   overflows, the entire page falls back to native scrolling - so the densest
+   scene gets a fit pass before that happens. */
+const fitPads = [...document.querySelectorAll('.scene--work .scene-pad')];
 if (fitPads.length) {
   const lastZoom = new Map();
   const fitPad = (pad) => {
@@ -48,11 +50,14 @@ if (fitPads.length) {
     const rail = document.querySelector('.rail')?.offsetHeight || 56;
     const body = pad.closest('.scene-body');
     const availH = innerHeight - header - rail;
-    /* story is a single fixed board: measure its own box, not the scroll
-       container, so the result is identical in deck and vertical layout */
+    /* measure its own box, not the scroll container, so the result is identical
+       in deck and vertical layout */
     const h0 = pad.offsetHeight || 1;
     const w0 = pad.offsetWidth || 1;
-    const k = Math.max(0.7, Math.min((availH - 8) / h0, (innerWidth - 96) / w0, 1.5));
+    /* Shrink only, never grow: this scene shares a type scale with the other three,
+       and a fit pass that scales up makes its type the odd one out for no reason.
+       The 0.7 floor keeps it readable on short laptop screens. */
+    const k = Math.max(0.7, Math.min((availH - 8) / h0, (innerWidth - 96) / w0, 1));
     const next = (k > 0.99 && k < 1.01) ? '' : k.toFixed(3);
     if (pad.style.zoom !== next) {
       pad.style.zoom = next;
@@ -151,34 +156,27 @@ document.addEventListener('click', (e) => {
   t.setAttribute('aria-expanded', String(open));
 });
 
-/* ---- header: 体验产品 Demo 概览选择 ---- */
-const pdModal = document.getElementById('pd-modal');
-if (pdModal) {
-  const pdOpen = document.getElementById('pd-open');
-  pdOpen.addEventListener('click', () => { pdModal.hidden = false; pdModal.querySelector('.pd-card').focus(); });
-  pdModal.addEventListener('click', (e) => {
-    if (e.target.closest('[data-pd-close]')) { pdModal.hidden = true; pdOpen.focus(); return; }
-    const c = e.target.closest('[data-pd]');
-    if (c) { pdModal.hidden = true;
-      const t = document.querySelector('[data-demo-open][data-demo-product="' + c.dataset.pd + '"]');
-      if (t) t.click(); }
-  });
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !pdModal.hidden) pdModal.hidden = true; });
-}
-
 /* ---- career detail: 大弹窗查看完整经历 ---- */
+/* Spans and titles are fact tokens, not literals: 'career.pub.range' going stale in one
+   of the four places it is printed is exactly the CV/site mismatch PLAN 872 calls the
+   most expensive mistake on this project. */
 const EXP = {
-  p1: { n: '01 / 03', org: '阳狮集团', role: 'Senior Media Executive / AIPM', logo: '/Personal_Portfolio_2D/assets/icons/logo-publicis.png',
-    span: '2024.09 — 至今', sub: '深入探索 AI · 从投放痛点出发独立完成两套 AI 系统 0-1 落地 · 服务宝洁汰渍全平台 KOL 营销，业务实操与 AI 产品开发深度结合', items: [
+  ali: { n: '01 / 04', org: '阿里巴巴 · 千问事业部', role: '用户增长运营 PMO', logo: '/Personal_Portfolio_2D/assets/icons/logo-ali.png',
+    span: '2026.10 — 至今', sub: '中台产品 · 千问 C 端达人渠道拉新 · 需求推进、产品协同与跨团队交付', items: [
+    '<b>中台产品建设</b> — 负责千问 C 端达人渠道拉新相关的中台产品建设，需求主要来自运营与代理，负责推动需求落地',
+    '<b>投放执行链路与数据通路打通</b> — 推动代理与内部运营的投放执行链路和数据通路打通，帮助拉新运营提升投放效率',
+    '<b>跨团队交付协同</b> — 对接产品、研发、测试团队，跟进整体需求迭代进度'] },
+  p1: { n: '02 / 04', org: '阳狮集团', role: 'Senior Media Executive / AIPM', logo: '/Personal_Portfolio_2D/assets/icons/logo-publicis.png',
+    span: '2024.09 — 2026.09.30', sub: '深入探索 AI · 从投放痛点出发独立完成两套 AI 系统 0-1 落地 · 服务宝洁汰渍全平台 KOL 营销，业务实操与 AI 产品开发深度结合', items: [
     '<b>全链路投放闭环操盘</b> — 统筹达人筛选、商务 BD、内容风控、投放复盘全流程，月均 200+ 博主投放、月均消耗 100W+；从重复作业中提炼审核、匹配两大痛点，输出产品需求驱动 AI 系统搭建',
     '<b>AI 产品独立设计落地</b> — 搭建 RAG 知识库 + 分层 Prompt 审核系统，统一多品牌合规标准；对接飞瓜、MCN 多源 API 完成达人数据建模，搭建场景化匹配引擎与人工评分迭代闭环',
     '<b>投放效果优化</b> — 联动品牌与投流团队校准内容卖点，实现进店率 15%+、CPUV &lt; 15，月度爆文率 40%+',
     '<b>MCN 资源与项目管理</b> — 对接和管理 50+ MCN 机构，完成年框谈判、合规入库、合同签署等流程；涵盖黎子安、老爸评测、中国新闻网等优质博主资源'] },
-  bf: { n: '02 / 03', org: '蓝色光标', role: '高级客户执行', logo: '/Personal_Portfolio_2D/assets/icons/logo-bluefocus.png',
+  bf: { n: '03 / 04', org: '蓝色光标', role: '高级客户执行', logo: '/Personal_Portfolio_2D/assets/icons/logo-bluefocus.png',
     span: '2023.04 — 2024.07', sub: '初识 AI · 操盘头部 KOL 全案，识别自动化工具核心诉求 · 脉动、简爱品牌百万级达人投放，深耕头部 KOL 全域 Campaign 全案落地', items: [
     '<b>头部 KOL 全案操盘</b> — 承接何同学等 TOP 级达人多平台打包投放，独立完成商务议价、内容共创、跨部门协同、投放管控全流程；曝光与互动数据超额达成品牌目标 200%，沉淀头部达人合作 SOP 与内容风控标准',
     '<b>批量投放流程标准化</b> — 落地多品牌并行投放 SOP，识别人工筛选与素材复核的重复低效问题，明确自动化工具的核心业务诉求，为后续 AI 系统建设提供需求输入'] },
-  ml: { n: '03 / 03', org: '茉莉数科集团', role: '客户执行', logo: '/Personal_Portfolio_2D/assets/icons/logo-moli.png',
+  ml: { n: '04 / 04', org: '茉莉数科集团', role: '客户执行', logo: '/Personal_Portfolio_2D/assets/icons/logo-moli.png',
     span: '2021.11 — 2023.03', sub: '内容 + 投放 · 抖音官号全链路运营与数据驱动迭代 · 服务宝洁潘婷、飘柔品牌，完整负责品牌官方抖音账号运营全链路', items: [
     '<b>抖音官号内容统筹</b> — 闭环供应商筛选、演员对接、线下拍摄、成片审核交付全流程，搭建短视频内容合规校验清单，统一品牌内容输出标准',
     '<b>达人投放执行</b> — 完成达人推荐、排期、内容审核、发布跟进全链路落地',
@@ -199,10 +197,11 @@ function ccOpen(btn) {
   ccModal.className = 'ccx-modal';
   ccModal.setAttribute('role', 'dialog'); ccModal.setAttribute('aria-modal', 'true');
   ccModal.setAttribute('aria-label', d.org + ' 详细经历');
+  const mark = '<img class="ccx-logo" src="' + d.logo + '" width="40" height="40" alt="">';
   ccModal.innerHTML = `<div class="ccx-bg" data-ccx-close></div>
     <div class="ccx-panel">
       <header class="ccx-head">
-        <img class="ccx-logo" src="${d.logo}" width="40" height="40" alt="">
+        ${mark}
         <div class="ccx-title"><p class="ccx-kicker">EXPERIENCE ${d.n} · ${d.span}</p><h3>${d.org}<span>${d.role}</span></h3></div>
         <button type="button" class="ccx-x" data-ccx-close>✕ 关闭</button>
       </header>

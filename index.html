@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Teddy Wu — AI 产品经理 · 把重复的工作做成能运行的系统</title>
-<meta name="description" content="AI 产品经理 Teddy Wu 的作品台。两套从达人营销一线流程做出来的 AI 系统：内容审核与达人推荐，可在线直接试用。">
+<meta name="description" content="AI 产品经理 Teddy Wu 的作品台。从达人营销业务实践，到 AI 工具构建，再到中台产品建设；两套 AI 系统可在线直接试用。">
 <meta name="author" content="Teddy Wu">
 <link rel="canonical" href="https://teddywu-0506.github.io/Personal_Portfolio_2D/">
 <meta property="og:type" content="website"><meta property="og:locale" content="zh_CN">
 <meta property="og:site_name" content="Teddy Wu"><meta property="og:url" content="https://teddywu-0506.github.io/Personal_Portfolio_2D/">
 <meta property="og:title" content="Teddy Wu — AI 产品经理 · 把重复的工作做成能运行的系统">
-<meta property="og:description" content="两套从达人营销一线流程做出来的 AI 系统，可在线直接试用。">
+<meta property="og:description" content="从达人营销业务实践，到 AI 工具构建，再到中台产品建设。两套 AI 系统可在线直接试用。">
 <meta property="og:image" content="https://teddywu-0506.github.io/Personal_Portfolio_2D/assets/img/og-home.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Teddy Wu — AI 产品经理作品台，两个可运行的 AI 系统">
 <meta name="twitter:card" content="summary_large_image">
@@ -29,6 +29,7 @@
 {"@context":"https://schema.org","@type":"Person","name":"Teddy Wu","alternateName":"吴奕文","jobTitle":"AI Product Manager",
  "url":"https://teddywu-0506.github.io/Personal_Portfolio_2D/","email":"mailto:1502110191@qq.com","slogan":"I make AI useful.",
  "knowsLanguage":["zh-CN","en"],"address":{"@type":"PostalAddress","addressLocality":"Guangzhou","addressCountry":"CN"},
+ "worksFor":{"@type":"Organization","name":"阿里巴巴 · 千问事业部","description":"用户增长运营 PMO"},
  "knowsAbout":["AI Product Management","Retrieval-Augmented Generation","Human-in-the-loop Design","Creator Marketing","Workflow Automation"],
  "makesOffer":[{"@type":"Offer","itemOffered":{"@type":"SoftwareApplication","name":"AI Content QC System","applicationCategory":"BusinessApplication"}},
                {"@type":"Offer","itemOffered":{"@type":"SoftwareApplication","name":"AI KOL Recommend System","applicationCategory":"BusinessApplication"}}]}
@@ -44,30 +45,11 @@
   </a>
   <nav class="nav" aria-label="主导航">
     <a href="/Personal_Portfolio_2D/#identity" data-scene-link="identity">我是谁</a>
-    <a href="/Personal_Portfolio_2D/#story" data-scene-link="story">我和 AI 的故事</a>
-    <a href="/Personal_Portfolio_2D/#trajectory" data-scene-link="trajectory">我的工作轨迹</a>
+    <a href="/Personal_Portfolio_2D/#work" data-scene-link="work">代表作品</a>
+    <a href="/Personal_Portfolio_2D/#trajectory" data-scene-link="trajectory">工作轨迹</a>
     <a href="/Personal_Portfolio_2D/#contact" data-scene-link="contact">联系我</a>
   </nav>
-  <button type="button" class="btn btn--solid btn--sm header-cta" id="pd-open">体验产品 Demo <span class="ar">↘</span></button>
 </header>
-
-<div class="pd-modal" id="pd-modal" hidden>
-  <div class="pd-bg" data-pd-close></div>
-  <div class="pd-panel" role="dialog" aria-modal="true" aria-label="体验产品 Demo">
-    <header class="pd-head"><div><p class="pd-kicker">PRODUCT DEMO · SAMPLE DATA</p><h3>两套系统，亲手跑一遍</h3></div><button type="button" class="ccx-x" data-pd-close>✕ 关闭</button></header>
-    <div class="pd-grid">
-      <button type="button" class="pd-card" data-pd="review">
-        <img src="/Personal_Portfolio_2D/assets/img/demo-qc.jpg" width="1400" height="787" alt="Content QC System 审核界面预览：左侧问题卡片流，右侧文档预览高亮" loading="lazy">
-        <div class="pd-body"><h4>Content QC System<span>内容审核</span></h4><p>导入稿件即出审核意见：RAG 规则库 + 分层 Prompt，逐条批准 / 拒绝 / 编辑，一键回写飞书文档。</p><div class="pd-tags"><span>审核 10min → 3min</span><span>规则召回率 92%</span><span>Mock 数据</span></div><span class="pd-go">打开 Demo <b>↗</b></span></div>
-      </button>
-      <button type="button" class="pd-card" data-pd="match">
-        <img src="/Personal_Portfolio_2D/assets/img/demo-kol.jpg" width="1400" height="787" alt="KOL Recommend System 推荐界面预览：对话式需求确认与达人匹配卡片" loading="lazy">
-        <div class="pd-body"><h4>KOL Recommend System<span>达人推荐</span></h4><p>说出需求即回匹配达人：关键词识别 + 分步点选，按品类、场景、人群、预算真实过滤，导出深度数据。</p><div class="pd-tags"><span>选号 30min → 5min</span><span>候选池匹配率 85%</span><span>样例达人库</span></div><span class="pd-go">打开 Demo <b>↗</b></span></div>
-      </button>
-    </div>
-    <p class="pd-foot">弹窗中本地运行 · 样例数据不发起真实 API 调用 · 随时可关</p>
-  </div>
-</div>
 
 <main class="stage" id="stage">
 <div class="scene-stack">
@@ -78,16 +60,18 @@
     <div class="id-left">
       <p class="id-year">PORTFOLIO / 2026</p>
       <h1 class="name resolve" id="identity-title"><span class="b">TEDDY</span><br><span class="c">WU</span></h1>
-      <p class="id-eyebrow"><span class="dot dot--live" aria-hidden="true"></span>AI PRODUCT MANAGER · CONTENT &amp; CREATOR OPS · GUANGZHOU</p>
+      <p class="id-eyebrow"><span class="dot dot--live" aria-hidden="true"></span>AI PRODUCT MANAGER · 业务 × AI × 中台产品 · GUANGZHOU</p>
       <div>
         <h2 class="h2" lang="zh-CN">把重复的工作，<br>做成能运行的系统。</h2>
-        <p class="lede" style="margin-top:18px">四年达人营销一线操盘，月均 200+ 达人。我把其中最耗人的两处工作做成了系统——现在它们能在这个页面上直接跑。</p>
+        <p class="id-lead">从内容营销一线出发，把真实业务流程转化为可运行、可验证的 AI 产品。</p>
+        <p class="id-tags"><span>CONTENT MARKETING</span><span>AI PRODUCT</span><span>WORKFLOW DESIGN</span></p>
       </div>
       <div class="id-actions">
-        <a class="btn btn--solid" href="/Personal_Portfolio_2D/#story" data-scene-link="story" data-track="hero_story">看闭环故事版 <span class="ar">↘</span></a>
-        <a class="btn btn--link" href="/Personal_Portfolio_2D/#trajectory" data-scene-link="trajectory" data-track="hero_traj">查看职业轨迹</a>
+        <a class="btn btn--solid" href="/Personal_Portfolio_2D/#work" data-scene-link="work" data-track="hero_work">看代表作品 <span class="ar">↘</span></a>
+        <a class="btn btn--link" href="/Personal_Portfolio_2D/assets/Teddy-Wu-Resume.pdf" download data-track="resume_download">下载简历 PDF</a>
+        <a class="btn btn--link" href="/Personal_Portfolio_2D/#contact" data-scene-link="contact" data-track="hero_contact">联系我</a>
       </div>
-      <p class="id-status"><span class="dot dot--live" aria-hidden="true"></span>2 systems online · sample data</p>
+      <p class="id-status"><span class="dot dot--live" aria-hidden="true"></span>两套 AI 系统 · 本页演示为样例数据</p>
     </div>
     <div class="portrait">
       <div class="portrait-frame portrait-frame--illus">
@@ -98,74 +82,151 @@
   </div></div>
 </section>
 
-<!-- ══════════════ 02 STORYBOARD ══════════════ -->
-<section class="scene scene--story" id="story" data-scene="story" data-hash="story" data-label="STORY" data-theme="paper" role="region" aria-labelledby="story-title">
+<!-- ══════════════ 02 WORK ══════════════ -->
+<section class="scene scene--work" id="work" data-scene="work" data-hash="work" data-label="WORK" data-theme="paper" role="region" aria-labelledby="work-title">
   <div class="scene-body"><div class="stage-inner scene-pad">
-    <div class="work-head" style="display:grid;gap:6px">
-      <p class="kicker">HOW IT GOT BUILT · 2025 — 2026</p>
-      <h2 class="h2" id="story-title" style="font-size:clamp(22px,3.4vh,34px)">两套系统，同一个闭环。</h2>
+    <div class="work-head">
+      <h2 class="kicker" id="work-title">SELECTED WORK · 两套已落地的 AI 系统</h2>
+      <p class="kicker">闭环故事版 · Pain → Map → Build → Ship → Iterate → ↺</p>
     </div>
-    <div class="story">
-      <svg class="sb-doodle" style="bottom:64px;left:26px;width:30px;height:30px" viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M17 4l2.6 9.4L29 17l-9.4 3.6L17 30l-2.6-9.4L5 17l9.4-3.6z"/></svg>
-        <svg class="sb-doodle" style="top:52px;right:64px;width:20px;height:20px" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="M10 6.5v4" stroke-linecap="round"/></svg>
-        <svg class="sb-doodle" style="bottom:120px;right:26px;width:26px;height:40px" viewBox="0 0 26 40" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h10v30a5 5 0 01-10 0z"/><path d="M8 12h10"/></svg>
-        <svg class="sb-doodle" style="top:44%;left:14px;width:30px;height:30px" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M10 24V8a5 5 0 0110 0v12a4 4 0 01-8 0V10"/></svg>
-        <div class="story-kicker"><span class="t">闭环故事版</span><span class="m">Pain → Map → Build → Ship → Iterate → ↺</span></div>
-      <div class="story-grid">
+    <div class="switcher resolve" role="tablist" aria-label="作品切换">
+      <button role="tab" id="tab-cr" aria-controls="p-cr" aria-selected="true" data-project-tab="content-review">
+        <span class="sw-idx">01</span><span class="sw-name">Content QC System</span><span class="sw-cn">内容审核</span><span class="sw-state">本地演示 · 样例数据</span></button>
+      <button role="tab" id="tab-cm" aria-controls="p-cm" aria-selected="false" data-project-tab="creator-match">
+        <span class="sw-idx">02</span><span class="sw-name">KOL Recommend System</span><span class="sw-cn">达人推荐</span><span class="sw-state">本地演示 · 样例数据</span></button>
+    </div>
 
-        <article class="sb-card sb-c1" style="--rot:-.6deg">
-          <div class="sb-head"><span class="sb-n">01</span><span class="sb-en">Pain</span></div>
-          <h3>业务痛点</h3>
-          <svg class="sb-art" viewBox="0 0 200 60" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="34" cy="13" r="6"/><path d="M34 19v13M34 24l10 5M34 24l-9 6M34 32l6 11M34 32l-6 11"/><path d="M42 6l1.6 4.5M48 9l1.6 4.5" stroke="var(--signal-500)" stroke-width="2.4"/><path d="M6 46h72M14 46v10M70 46v10"/><rect x="18" y="35" width="17" height="9" rx="1.5"/><path d="M15 44h23"/><rect x="44" y="40" width="16" height="3.5" rx="1"/><rect x="46" y="35.5" width="14" height="3.5" rx="1"/><rect x="48" y="31" width="12" height="3.5" rx="1"/><path d="M96 40h58M100 32h50M106 24h36M160 40h14"/><circle cx="176" cy="14" r="8"/><path d="M176 9.5v4.5l3.2 2"/><path d="M92 8v9m0 4v1.5" stroke="var(--signal-500)" stroke-width="2.4"/></svg>
-          <p>两处最耗人的重复工作：稿件审核 <span class="hl">8–10min</span>、筛号 <span class="hl">30min/次</span>，规则散在人和文档里。</p>
-          <span class="sb-chip">月均 600 条 · 200+ 达人</span>
-        </article>
-
-        <article class="sb-card sb-card--b sb-c2" style="--rot:.5deg">
-          <div class="sb-head"><span class="sb-n">02</span><span class="sb-en">Map</span></div>
-          <h3>梳理流程</h3>
-          <svg class="sb-art" viewBox="0 0 200 60" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="10" y="5" width="112" height="42" rx="2"/><rect x="19" y="12" width="19" height="12" rx="1.5"/><rect x="50" y="12" width="19" height="12" rx="1.5"/><rect x="81" y="12" width="16" height="12" rx="1.5"/><path d="M40 18h8m-3.5-3.5L51 18l-3.5 3.5M71 18h8m-3.5-3.5L82 18l-3.5 3.5" stroke="var(--signal-500)" stroke-width="1.8"/><path d="M19 32h78M19 39h48"/><path d="M26 51h26" stroke="var(--signal-500)" stroke-width="3"/><circle cx="148" cy="14" r="6"/><path d="M148 20v15m0-10 12 5m-12-5-11 6m11 9-6 12m6-12 6 12"/><path d="M136 26l-12-8m0 0h4m-4 0v4" stroke="var(--signal-500)" stroke-width="1.8"/></svg>
-          <p>先不谈 AI，把「感觉不对」拆成可判定清单：五步审核链路；五维字段 + 四套场景权重。</p>
-          <span class="sb-chip">先画链路，再写代码</span>
-        </article>
-
-        <article class="sb-card sb-c3" style="--rot:-.4deg">
-          <div class="sb-head"><span class="sb-n">03</span><span class="sb-en">Build</span></div>
-          <h3>Vibecoding 做 MVP</h3>
-          <svg class="sb-art" viewBox="0 0 200 60" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="16" cy="14" r="6"/><path d="M16 20v13m0-9 10 5m-10-5-9 5m9 4-6 11m6-11 6 11"/><path d="M4 50h11v6a4.2 4.2 0 01-8.4 0V54M15 51h2.4a2.5 2.5 0 010 5H15"/><rect x="38" y="6" width="118" height="40" rx="3"/><path d="M38 14h118"/><circle cx="46" cy="10" r="1.6"/><circle cx="53" cy="10" r="1.6"/><path d="M52 24l8 6-8 6M68 36h22"/><path d="M100 20l3.5 11 3-3.5 4.5 6.5 2.8-1.8-4.3-6.7h5.5z" fill="currentColor" stroke="none" opacity=".7"/><path d="M170 46a6 6 0 100 .01M170 36v-3m0 21v-3m-13-9h-3m25 0h-3m-20-9-2-2m17.5 17.5-2-2m0-13.5 2-2m-17.5 17.5-2-2" stroke="var(--signal-500)" stroke-width="1.8"/><path d="M172 8l1.6 4 4 1.6-4 1.6-1.6 4-1.6-4-4-1.6 4-1.6z" stroke="var(--signal-500)" stroke-width="1.8"/></svg>
-          <p>一个人 + 借用工程接口：RAG 召回、分层 Prompt、多支路召回，先用 20 条样例跑通链路。</p>
-          <span class="sb-chip">RAG + 分层 Prompt</span>
-        </article>
-
-        <article class="sb-card sb-card--b sb-c4" style="--rot:.6deg">
-          <div class="sb-head"><span class="sb-n">04</span><span class="sb-en">Ship</span></div>
-          <h3>上线团队使用</h3>
-          <svg class="sb-art" viewBox="0 0 200 60" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 44h110M14 44v10M108 44v10"/><rect x="22" y="33" width="17" height="9" rx="1.5"/><path d="M18 42h25"/><circle cx="30" cy="20" r="6"/><path d="M30 26v7"/><rect x="60" y="33" width="17" height="9" rx="1.5"/><path d="M56 42h25"/><circle cx="68" cy="20" r="6"/><path d="M68 26v7"/><path d="M96 12v30M96 12l10 3-10 3" stroke="var(--signal-500)"/><path d="M136 42v-9m12 9V24m12 18V14m12 28V8" stroke="var(--signal-500)" stroke-width="3"/><path d="M134 6l40-2m-9-4 9 4-10 2" stroke="var(--signal-500)" stroke-width="1.8"/></svg>
-          <p>服务 P&amp;G 汰渍全平台投放：审核 <span class="hl">10min → 3min</span>、选号 <span class="hl">30min → 5min</span>、中选率 30%→50%。</p>
-          <span class="sb-chip">两套系统 0→1</span>
-        </article>
-
-        <article class="sb-card sb-c5" style="--rot:-.5deg">
-          <div class="sb-head"><span class="sb-n">05</span><span class="sb-en">Iterate</span></div>
-          <h3>收集反馈迭代</h3>
-          <svg class="sb-art" viewBox="0 0 200 60" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="14" cy="16" r="6"/><path d="M14 22v14m0-9 11 5m-11-5-10 6m10 8-6 12m6-12 6 12"/><rect x="40" y="5" width="52" height="24" rx="4"/><path d="M50 20l2.5-8 2.5 8zM50 20h7l-1.5 6h-5.5z" stroke="var(--signal-500)" stroke-width="1.8"/><path d="M68 12h16M68 19h11"/><path d="M100 16h16m6 0c16 5 18 20 5 31" stroke-dasharray="3 4"/><path d="M126 45l2 3 3-2.5" stroke="var(--signal-500)" stroke-width="1.8"/><path d="M136 40h22l-8 9v7l-6-3v-4z"/><circle cx="182" cy="16" r="6"/><path d="M182 22v14m0-9-11 5m11-5 10 6m-10 8 6 12m-6-12-6 12"/></svg>
-          <p>采纳和忽略都是数据：召回率 <span class="hl">92%</span>、匹配率 <span class="hl">85%</span>，修正持续回流。</p>
-          <span class="sb-chip">闭环让系统长大</span>
-        </article>
-
-        <div class="sb-loop" aria-hidden="true"><svg viewBox="0 0 260 150" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M252 140C190 154 84 156 48 128 20 106 18 64 30 30" stroke-dasharray="6 7"/><path d="M22 38l8-14 8 12"/><text x="150" y="132" text-anchor="middle" font-size="12" fill="currentColor" stroke="none">业务一直在变 · 回到 01</text></svg></div>
-
-        <p class="sb-loopback">↺ 回到第 01 格——业务一直在变，故事继续。</p>
+    <div class="work-panel" id="p-cr" role="tabpanel" aria-labelledby="tab-cr" data-project="content-review">
+      <div class="work-left resolve-copy">
+        <div class="work-intro">
+          <span class="kicker">AI CONTENT QC · 2025.03 起</span>
+          <p class="work-thesis">把散在人和文档里的品牌规则，变成机器能执行的工作。</p>
+        </div>
+        <div class="sb-strip">
+          <article class="sb-card" style="--rot:-.6deg">
+            <div class="sb-head"><span class="sb-n">01</span><span class="sb-en">Pain</span></div>
+            <h3>业务痛点</h3>
+            <svg class="sb-art" viewBox="0 0 140 84" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="46" cy="20" r="7"/><path d="M46 27v16M46 33l13 7M46 33l-12 8M46 43l9 12M46 43l-9 12"/><path d="M8 68h124M20 68v12M120 68v12"/><rect x="24" y="52" width="24" height="14" rx="1.5"/><path d="M20 66h34"/><path d="M92 62h30M94 54h26M98 46h18"/><circle cx="124" cy="18" r="8"/><path d="M124 13v5l3.5 2"/><path d="M58 10l2 4M64 8l2 4"/></svg>
+            <p>月均 600 条稿件全人工过：<span class="hl">8–10min/条</span>。规则散在老手脑子里和不同文档里。</p>
+            <span class="sb-chip">8–10min/条</span>
+          </article>
+          <div class="sb-arrow" aria-hidden="true"><svg viewBox="0 0 56 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13c12-4 22 3 34-1 5-1 10 0 15 1"/><path d="M45 5l8 8-9 5"/></svg></div>
+          <article class="sb-card sb-card--b" style="--rot:.5deg">
+            <div class="sb-head"><span class="sb-n">02</span><span class="sb-en">Map</span></div>
+            <h3>梳理流程</h3>
+            <svg class="sb-art" viewBox="0 0 140 84" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="14" y="8" width="86" height="54" rx="2"/><rect x="24" y="18" width="18" height="12" rx="1.5"/><rect x="52" y="18" width="18" height="12" rx="1.5"/><rect x="78" y="18" width="14" height="12" rx="1.5"/><path d="M44 24h6M72 24h4"/><path d="M47 21l3 3-3 3M74 21l3 3-3 3"/><path d="M24 44h40M24 52h30M18 44h3M18 52h3"/><circle cx="120" cy="34" r="7"/><path d="M120 41v18M120 47l-14-8M120 59l-6 14M120 59l6 14"/></svg>
+            <p>先不谈 AI，把「感觉不对」拆成可判定清单：收稿 → 规则召回 → 三层校验 → 转人工 → 写回文档。</p>
+            <span class="sb-chip">5 步审核链路</span>
+            <div class="sb-cta"><a class="btn btn--link" href="/Personal_Portfolio_2D/work/content-review/" data-track="open_case_review">产品详细介绍 <span class="ar">→</span></a></div>
+          </article>
+          <div class="sb-arrow" aria-hidden="true"><svg viewBox="0 0 56 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13c12-4 22 3 34-1 5-1 10 0 15 1"/><path d="M45 5l8 8-9 5"/></svg></div>
+          <article class="sb-card" style="--rot:-.4deg">
+            <div class="sb-head"><span class="sb-n">03</span><span class="sb-en">Build</span></div>
+            <h3>Vibecoding 做 MVP</h3>
+            <svg class="sb-art" viewBox="0 0 140 84" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="34" y="10" width="96" height="58" rx="3"/><path d="M34 22h96"/><circle cx="42" cy="16" r="1.6"/><circle cx="49" cy="16" r="1.6"/><path d="M46 34l9 7-9 7"/><path d="M62 48h22"/><path d="M14 22l2.6 5.4L22 30l-5.4 2.6L14 38l-2.6-5.4L6 30l5.4-2.6z"/><circle cx="20" cy="52" r="6"/><path d="M20 58v12M20 62l12-6M20 70l-6 9M20 70l6 9"/></svg>
+            <p>一个人 + 借用工程接口：<span class="hl">RAG 召回</span>规则而非 fine-tune，三层 Prompt 各管一件事。</p>
+            <span class="sb-chip">RAG + 分层 Prompt</span>
+          </article>
+          <div class="sb-arrow" aria-hidden="true"><svg viewBox="0 0 56 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13c12-4 22 3 34-1 5-1 10 0 15 1"/><path d="M45 5l8 8-9 5"/></svg></div>
+          <article class="sb-card sb-card--b" style="--rot:.6deg">
+            <div class="sb-head"><span class="sb-n">04</span><span class="sb-en">Ship</span></div>
+            <h3>上线团队使用</h3>
+            <svg class="sb-art" viewBox="0 0 140 84" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 64h112M16 64v12M108 64v12"/><rect x="22" y="48" width="20" height="12" rx="1.5"/><path d="M18 60h28"/><circle cx="32" cy="32" r="6"/><path d="M32 38v10M32 44l8 4"/><rect x="70" y="48" width="20" height="12" rx="1.5"/><path d="M66 60h28"/><circle cx="80" cy="32" r="6"/><path d="M80 38v10M80 44l-8 4"/><path d="M126 8v48"/><path d="M126 8h12l-4.5 5.5L138 19h-12"/></svg>
+            <p>服务 P&amp;G 汰渍全平台投放。单条审核 <span class="hl">10min → 3min</span>，返稿占比 80%→40%。</p>
+            <span class="sb-chip">10min → 3min</span>
+            <div class="sb-cta"><button type="button" class="btn btn--solid" data-demo-open data-demo-product="review" data-track="open_demo_review" aria-haspopup="dialog" aria-controls="sb-modal">体验产品 <span class="ar">↗</span></button></div>
+          </article>
+          <div class="sb-arrow" aria-hidden="true"><svg viewBox="0 0 56 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13c12-4 22 3 34-1 5-1 10 0 15 1"/><path d="M45 5l8 8-9 5"/></svg></div>
+          <article class="sb-card" style="--rot:-.5deg">
+            <div class="sb-head"><span class="sb-n">05</span><span class="sb-en">Iterate</span></div>
+            <h3>收集反馈迭代</h3>
+            <svg class="sb-art" viewBox="0 0 140 84" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="30" r="7"/><path d="M24 37v16M24 42l12 6M24 53l-7 13M24 53l7 13"/><circle cx="116" cy="30" r="7"/><path d="M116 37v16M116 42l-12 6M116 53l-7 13M116 53l7 13"/><rect x="40" y="5" width="30" height="18" rx="3"/><path d="M48 23l-4 7 9-3"/><path d="M51 14a5 5 0 1 1 1.4 3.5"/><path d="M50 18.5l.8-4 4 1"/><rect x="72" y="5" width="30" height="18" rx="3"/><path d="M94 23l4 7-9-3"/><path d="M79 14l4 4 8-8"/><path d="M40 66c18 12 42 12 60 0" stroke-dasharray="5 6"/><path d="M96 62l5 5-7 3"/></svg>
+            <p>采纳和忽略都是数据。召回率 <span class="hl">92%</span>；新品牌的红线持续写回规则库。</p>
+            <span class="sb-chip">召回率 92%</span>
+          </article>
+        </div>
+        <div class="grid6" hidden aria-hidden="true">
+          <div class="cell"><span class="cell-label">问题</span><p class="cell-body">单条素材全链路审核 <strong>8–10min</strong>，规则散在人和文档里。月均约 <strong>600 条</strong>。</p></div>
+          <div class="cell"><span class="cell-label">我的角色</span><p class="cell-body">定义审核链路、建模品牌规则、设计<strong>分层 Prompt</strong> 与人工兜底流程、度量效果。</p></div>
+          <div class="cell"><span class="cell-label">关键决策</span><p class="cell-body">用 <strong>RAG 召回规则</strong> 而非 fine-tune——规则每周变，可标注样本只有约 400 条。</p></div>
+          <div class="cell cell--result" role="button" tabindex="0" data-prov="prov-cr" aria-controls="prov-cr" aria-expanded="false">
+            <span class="cell-label">业务结果</span>
+            <p class="cell-stat"><span class="stat">10min → 3min</span></p>
+            <p class="cell-body">审核效率 +70% · 返稿占比 80%→40%</p>
+            <span class="cell-arrow">口径 +</span>
+            <div class="provenance" id="prov-cr">口径：单条小红书图文从收到初稿到给出可执行意见的中位耗时。样本 约 600 条/月。时间窗 2025.03–2025.08。一稿通过率 10%→30%。</div>
+          </div>
+          <div class="cell cell--evidence"><span class="cell-label">真实证据</span><p class="cell-body">本页 demo 可直接验证：粘贴稿件，看规则命中、置信度与转人工。</p><div class="work-cta"><button type="button" class="btn btn--solid" data-demo-open data-demo-product="review" data-track="open_demo_review" aria-haspopup="dialog" aria-controls="sb-modal">打开体验 <span class="ar">↗</span></button>
+          <a class="btn btn--link" href="/Personal_Portfolio_2D/work/content-review/" data-track="open_case_review">查看产品详细介绍 <span class="ar">→</span></a></div></div>
+          <div class="cell"><span class="cell-label">下一步</span><p class="cell-body">多品牌规则冲突的<strong>仲裁机制</strong>还没做。新品牌冷启动仍需人工写规则。</p></div>
+        </div>
       </div>
     </div>
-    <div class="sb-launch">
-      <div>
-        <p class="sb-launch-big">故事讲完了，剩下的你亲手跑。</p>
-        <p class="sb-launch-sub">弹窗中本地运行 · 随时可关 · 完整故事版：<a href="/Personal_Portfolio_2D/demo/review/" data-track="storyboard_open">内容审核 →</a> <a href="/Personal_Portfolio_2D/demo/match/" data-track="storyboard_open">达人推荐 →</a></p>
-      </div>
-      <div class="sb-launch-cta">
-        <button type="button" class="btn sb-launch-btn" data-demo-open data-demo-product="review" data-track="open_demo_review" aria-haspopup="dialog" aria-controls="sb-modal">▶ 内容审核 Demo <span class="ar">↗</span></button>
-        <button type="button" class="btn sb-launch-btn" data-demo-open data-demo-product="match" data-track="open_demo_match" aria-haspopup="dialog" aria-controls="sb-modal">▶ 达人推荐 Demo <span class="ar">↗</span></button>
+
+    <div class="work-panel" id="p-cm" role="tabpanel" aria-labelledby="tab-cm" data-project="creator-match" hidden>
+      <div class="work-left resolve-copy">
+        <div class="work-intro">
+          <span class="kicker">AI KOL RECOMMEND · 2026.01 起</span>
+          <p class="work-thesis">把「我凭感觉知道谁合适」，变成可检索、可解释、可复盘的候选池。</p>
+        </div>
+        <div class="sb-strip">
+          <article class="sb-card" style="--rot:-.6deg">
+            <div class="sb-head"><span class="sb-n">01</span><span class="sb-en">Pain</span></div>
+            <h3>业务痛点</h3>
+            <svg class="sb-art" viewBox="0 0 140 84" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="46" cy="20" r="7"/><path d="M46 27v16M46 33l13 7M46 33l-12 8M46 43l9 12M46 43l-9 12"/><path d="M8 68h124M20 68v12M120 68v12"/><rect x="24" y="52" width="24" height="14" rx="1.5"/><path d="M20 66h34"/><path d="M92 62h30M94 54h26M98 46h18"/><circle cx="124" cy="18" r="8"/><path d="M124 13v5l3.5 2"/><path d="M58 10l2 4M64 8l2 4"/></svg>
+            <p>达人数据散在飞瓜、MCN 与自建表格三处，人工筛号 <span class="hl">30min/次</span>，大促批量 KOC 撑不住。</p>
+            <span class="sb-chip">3 套数据源 · 30min/次</span>
+          </article>
+          <div class="sb-arrow" aria-hidden="true"><svg viewBox="0 0 56 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13c12-4 22 3 34-1 5-1 10 0 15 1"/><path d="M45 5l8 8-9 5"/></svg></div>
+          <article class="sb-card sb-card--b" style="--rot:.5deg">
+            <div class="sb-head"><span class="sb-n">02</span><span class="sb-en">Map</span></div>
+            <h3>梳理流程</h3>
+            <svg class="sb-art" viewBox="0 0 140 84" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="14" y="8" width="86" height="54" rx="2"/><rect x="24" y="18" width="18" height="12" rx="1.5"/><rect x="52" y="18" width="18" height="12" rx="1.5"/><rect x="78" y="18" width="14" height="12" rx="1.5"/><path d="M44 24h6M72 24h4"/><path d="M47 21l3 3-3 3M74 21l3 3-3 3"/><path d="M24 44h40M24 52h30M18 44h3M18 52h3"/><circle cx="120" cy="34" r="7"/><path d="M120 41v18M120 47l-14-8M120 59l-6 14M120 59l6 14"/></svg>
+            <p>先统一口径：五维标准化字段 + 四套场景权重。种草、品宣、拉新、大促要的不是同一批人。</p>
+            <span class="sb-chip">5 维字段 · 4 套权重</span>
+            <div class="sb-cta"><a class="btn btn--link" href="/Personal_Portfolio_2D/work/creator-match/" data-track="open_case_match">产品详细介绍 <span class="ar">→</span></a></div>
+          </article>
+          <div class="sb-arrow" aria-hidden="true"><svg viewBox="0 0 56 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13c12-4 22 3 34-1 5-1 10 0 15 1"/><path d="M45 5l8 8-9 5"/></svg></div>
+          <article class="sb-card" style="--rot:-.4deg">
+            <div class="sb-head"><span class="sb-n">03</span><span class="sb-en">Build</span></div>
+            <h3>Vibecoding 做 MVP</h3>
+            <svg class="sb-art" viewBox="0 0 140 84" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="34" y="10" width="96" height="58" rx="3"/><path d="M34 22h96"/><circle cx="42" cy="16" r="1.6"/><circle cx="49" cy="16" r="1.6"/><path d="M46 34l9 7-9 7"/><path d="M62 48h22"/><path d="M14 22l2.6 5.4L22 30l-5.4 2.6L14 38l-2.6-5.4L6 30l5.4-2.6z"/><circle cx="20" cy="52" r="6"/><path d="M20 58v12M20 62l12-6M20 70l-6 9M20 70l6 9"/></svg>
+            <p>多支路召回 + 场景权重重排，先用 <span class="hl">20 条脱敏样例</span>跑通整条链路。</p>
+            <span class="sb-chip">多支路召回</span>
+          </article>
+          <div class="sb-arrow" aria-hidden="true"><svg viewBox="0 0 56 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13c12-4 22 3 34-1 5-1 10 0 15 1"/><path d="M45 5l8 8-9 5"/></svg></div>
+          <article class="sb-card sb-card--b" style="--rot:.6deg">
+            <div class="sb-head"><span class="sb-n">04</span><span class="sb-en">Ship</span></div>
+            <h3>上线团队使用</h3>
+            <svg class="sb-art" viewBox="0 0 140 84" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 64h112M16 64v12M108 64v12"/><rect x="22" y="48" width="20" height="12" rx="1.5"/><path d="M18 60h28"/><circle cx="32" cy="32" r="6"/><path d="M32 38v10M32 44l8 4"/><rect x="70" y="48" width="20" height="12" rx="1.5"/><path d="M66 60h28"/><circle cx="80" cy="32" r="6"/><path d="M80 38v10M80 44l-8 4"/><path d="M126 8v48"/><path d="M126 8h12l-4.5 5.5L138 19h-12"/></svg>
+            <p>选号 <span class="hl">30min → 5min</span>，中选率 30%→50%。每个候选附逐维解释——写得出来才改得动。</p>
+            <span class="sb-chip">30min → 5min</span>
+            <div class="sb-cta"><button type="button" class="btn btn--solid" data-demo-open data-demo-product="match" data-track="open_demo_match" aria-haspopup="dialog" aria-controls="sb-modal">体验产品 <span class="ar">↗</span></button></div>
+          </article>
+          <div class="sb-arrow" aria-hidden="true"><svg viewBox="0 0 56 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13c12-4 22 3 34-1 5-1 10 0 15 1"/><path d="M45 5l8 8-9 5"/></svg></div>
+          <article class="sb-card" style="--rot:-.5deg">
+            <div class="sb-head"><span class="sb-n">05</span><span class="sb-en">Iterate</span></div>
+            <h3>收集反馈迭代</h3>
+            <svg class="sb-art" viewBox="0 0 140 84" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="30" r="7"/><path d="M24 37v16M24 42l12 6M24 53l-7 13M24 53l7 13"/><circle cx="116" cy="30" r="7"/><path d="M116 37v16M116 42l-12 6M116 53l-7 13M116 53l7 13"/><rect x="40" y="5" width="30" height="18" rx="3"/><path d="M48 23l-4 7 9-3"/><path d="M51 14a5 5 0 1 1 1.4 3.5"/><path d="M50 18.5l.8-4 4 1"/><rect x="72" y="5" width="30" height="18" rx="3"/><path d="M94 23l4 7-9-3"/><path d="M79 14l4 4 8-8"/><path d="M40 66c18 12 42 12 60 0" stroke-dasharray="5 6"/><path d="M96 62l5 5-7 3"/></svg>
+            <p>人工修正回流进字段与权重，匹配率 <span class="hl">85%</span>；过期候选自动降级为「需人工核实」。</p>
+            <span class="sb-chip">匹配率 85%</span>
+          </article>
+        </div>
+        <div class="grid6" hidden aria-hidden="true">
+          <div class="cell"><span class="cell-label">问题</span><p class="cell-body">达人数据分散在飞瓜、MCN 与自建表格里，人工筛号 <strong>30min/次</strong>，大促期批量 KOC 投放撑不住。</p></div>
+          <div class="cell"><span class="cell-label">我的角色</span><p class="cell-body">定义数据标准化字段、设计<strong>多支路召回</strong>与场景权重、搭建双向评分闭环。</p></div>
+          <div class="cell"><span class="cell-label">关键决策</span><p class="cell-body">用 <strong>场景权重重排</strong> 而非单一相似度——种草、品宣、拉新要的不是同一批人。</p></div>
+          <div class="cell cell--result" role="button" tabindex="0" data-prov="prov-cm" aria-controls="prov-cm" aria-expanded="false">
+            <span class="cell-label">业务结果</span>
+            <p class="cell-stat"><span class="stat">30min → 5min</span></p>
+            <p class="cell-body">选号效率 +83% · 中选率 30%→50%</p>
+            <span class="cell-arrow">口径 +</span>
+            <div class="provenance" id="prov-cm">口径：从收到 brief 到产出可提交候选池的中位耗时。样本 月均 200+ 达人筛选。时间窗 2025.06–2026.06。候选池匹配率 85%。</div>
+          </div>
+          <div class="cell cell--evidence"><span class="cell-label">真实证据</span><p class="cell-body">本页 demo 用 <strong>20 条脱敏样例索引</strong>：填一份 brief，看召回与重排过程。</p><div class="work-cta"><button type="button" class="btn btn--solid" data-demo-open data-demo-product="match" data-track="open_demo_match" aria-haspopup="dialog" aria-controls="sb-modal">打开体验 <span class="ar">↗</span></button>
+          <a class="btn btn--link" href="/Personal_Portfolio_2D/work/creator-match/" data-track="open_case_match">查看产品详细介绍 <span class="ar">→</span></a></div></div>
+          <div class="cell"><span class="cell-label">下一步</span><p class="cell-body">报价与档期仍靠人工同步，<strong>没接实时数据源</strong>。索引规模与线上系统不一致。</p></div>
+        </div>
       </div>
     </div>
   </div></div>
@@ -176,30 +237,20 @@
   <div class="scene-body"><div class="stage-inner scene-pad" style="position:relative">
     <p class="kicker">CAREER / METHOD</p>
     <div class="traj-head" style="margin-top:14px">
-      <h2 class="h2" id="traj-title">从投放增长一线，<br>到产品设计与构建。</h2>
+      <h2 class="h2" id="traj-title">从业务执行，到 AI 工具构建，<br>再到中台产品建设。</h2>
       <div class="tabs" role="tablist" aria-label="轨迹切换">
         <button role="tab" id="tt-c" aria-controls="tp-c" aria-selected="true">职业经历</button>
-        <button role="tab" id="tt-m" aria-controls="tp-m" aria-selected="false">工作方法</button>
         <button role="tab" id="tt-e" aria-controls="tp-e" aria-selected="false">产品方法论</button>
       </div>
     </div>
     <div id="tp-c" role="tabpanel" aria-labelledby="tt-c">
       <div class="career resolve-view">
-        <div class="career-col"><span class="cc-idx">01 / 2024.09 — NOW</span><h3 class="cc-org"><img class="cc-logo" src="/Personal_Portfolio_2D/assets/icons/logo-publicis.png" width="22" height="22" alt="" loading="lazy">阳狮集团<button type="button" class="cc-more" data-exp="p1" aria-label="查看详细经历：阳狮"><span class="ccm-t">查看详情</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></h3><p class="cc-role">Senior Media Executive / AIPM</p><p class="cc-scope">P&amp;G 汰渍全平台 Creator / KOL 营销</p><p class="cc-judge">真正上手 AI 是从这里开始，一做就是两套系统。</p><div class="cc-tags"><span>月200+达人</span><span>100W+月消耗</span><span>两套系统 0-1</span></div></div>
-        <div class="career-col"><span class="cc-idx">02 / 2023.04 — 2024.07</span><h3 class="cc-org"><img class="cc-logo" src="/Personal_Portfolio_2D/assets/icons/logo-bluefocus.png" width="22" height="22" alt="" loading="lazy">蓝色光标<button type="button" class="cc-more" data-exp="bf" aria-label="查看详细经历：蓝色光标"><span class="ccm-t">查看详情</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></h3><p class="cc-role">高级客户执行</p><p class="cc-scope">脉动、简爱百万级达人投放，头部 KOL 全案</p><p class="cc-judge">那时 AI 只是「知道有、用过一点」，重复劳动我倒先记住了。</p><div class="cc-tags"><span>头部KOL全案</span><span>SOP 沉淀</span></div></div>
-        <div class="career-col"><span class="cc-idx">03 / 2021.11 — 2023.03</span><h3 class="cc-org"><img class="cc-logo" src="/Personal_Portfolio_2D/assets/icons/logo-moli.png" width="22" height="22" alt="" loading="lazy">茉莉数科<button type="button" class="cc-more" data-exp="ml" aria-label="查看详细经历：茉莉数科"><span class="ccm-t">查看详情</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></h3><p class="cc-role">客户执行</p><p class="cc-scope">宝洁潘婷、飘柔抖音官号全链路运营</p><p class="cc-judge">内容合规不是「感觉不对」，是可以写成清单的。</p><div class="cc-tags"><span>官号运营</span><span>合规清单</span></div></div>
+        <div class="career-col"><span class="cc-idx">01 / 2026.10 — 至今</span><h3 class="cc-org"><img class="cc-logo" src="/Personal_Portfolio_2D/assets/icons/logo-ali.png" width="22" height="22" alt="" loading="lazy">阿里巴巴 · 千问事业部<button type="button" class="cc-more" data-exp="ali" aria-label="查看详细经历：阿里巴巴千问事业部"><span class="ccm-t">查看详情</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></h3><p class="cc-role">用户增长运营 PMO</p><p class="cc-scope">千问 C 端达人渠道拉新中台产品建设</p><p class="cc-judge">从一线业务走到产品协同——需求怎么推进、跨团队怎么交付。</p><div class="cc-tags"><span>中台产品</span><span>需求推进</span><span>跨团队交付</span></div></div>
+        <div class="career-col"><span class="cc-idx">02 / 2024.09 — 2026.09.30</span><h3 class="cc-org"><img class="cc-logo" src="/Personal_Portfolio_2D/assets/icons/logo-publicis.png" width="22" height="22" alt="" loading="lazy">阳狮集团<button type="button" class="cc-more" data-exp="p1" aria-label="查看详细经历：阳狮"><span class="ccm-t">查看详情</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></h3><p class="cc-role">Senior Media Executive / AIPM</p><p class="cc-scope">P&amp;G 汰渍全平台 Creator / KOL 营销</p><p class="cc-judge">真正上手 AI 是从这里开始，一做就是两套系统。</p><div class="cc-tags"><span>月200+达人</span><span>100W+月消耗</span><span>两套系统 0-1</span></div></div>
+        <div class="career-col"><span class="cc-idx">03 / 2023.04 — 2024.07</span><h3 class="cc-org"><img class="cc-logo" src="/Personal_Portfolio_2D/assets/icons/logo-bluefocus.png" width="22" height="22" alt="" loading="lazy">蓝色光标<button type="button" class="cc-more" data-exp="bf" aria-label="查看详细经历：蓝色光标"><span class="ccm-t">查看详情</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></h3><p class="cc-role">高级客户执行</p><p class="cc-scope">脉动、简爱百万级达人投放，头部 KOL 全案</p><p class="cc-judge">那时 AI 只是「知道有、用过一点」，重复劳动我倒先记住了。</p><div class="cc-tags"><span>头部KOL全案</span><span>SOP 沉淀</span></div></div>
+        <div class="career-col"><span class="cc-idx">04 / 2021.11 — 2023.03</span><h3 class="cc-org"><img class="cc-logo" src="/Personal_Portfolio_2D/assets/icons/logo-moli.png" width="22" height="22" alt="" loading="lazy">茉莉数科<button type="button" class="cc-more" data-exp="ml" aria-label="查看详细经历：茉莉数科"><span class="ccm-t">查看详情</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></h3><p class="cc-role">客户执行</p><p class="cc-scope">宝洁潘婷、飘柔抖音官号全链路运营</p><p class="cc-judge">内容合规不是「感觉不对」，是可以写成清单的。</p><div class="cc-tags"><span>官号运营</span><span>合规清单</span></div></div>
       </div>
       <p class="kicker" style="margin-top:26px">产品定义 · 体验设计 · AI 产品开发 · <a href="/Personal_Portfolio_2D/profile/" data-track="full_profile" style="border-bottom:1px solid currentColor">查看完整履历 →</a></p>
-    </div>
-    <div id="tp-m" role="tabpanel" aria-labelledby="tt-m" hidden>
-      <div class="methods resolve-view">
-        <div class="method"><span class="method-n">01</span><div><h4>先量成本，再谈方案</h4><p>我不用「效率提升」开头。先算清楚：这个动作每月重复多少次、每次多少人时。算不出来，它就不值得做产品。</p></div></div>
-        <div class="method"><span class="method-n">02</span><div><h4>把隐性经验写成可判定的规则</h4><p>老手说「这条不对劲」，我得问出是哪个词不对、属于哪一类、反例是什么。写不成 SOP 的事，谈不上自动化，更谈不上产品化。</p></div></div>
-        <div class="method"><span class="method-n">03</span><div><h4>把大问题拆成小流程</h4><p>模糊的需求，拆到每一步有明确的输入输出、出错能定位到环节。先用最小方案跑通最短链路，再谈扩展——两套系统都是这么从 MVP 长出来的。</p></div></div>
-        <div class="method"><span class="method-n">04</span><div><h4>先设计兜底，再设计体验</h4><p>哪些环节必须有人确认、自动化到哪里为止、出了错谁来接——这些先于功能写进方案。没人敢负责的产品，不会有人用。</p></div></div>
-        <div class="method"><span class="method-n">05</span><div><h4>让每个动作都可复盘</h4><p>采纳、拒绝、修改，都是值得留下的信号。把数据回流跑起来，产品才会越用越准，而不是上线即巅峰。</p></div></div>
-        <div class="risk-note"><h5>我现在最清楚的风险</h5><p>规则召回率 92% 是在 3 个品牌、约 400 条规则下测的。品牌数继续增加时它会掉——多品牌规则冲突的仲裁我还没解决。</p></div>
-      </div>
     </div>
     <div id="tp-e" role="tabpanel" aria-labelledby="tt-e" hidden>
       <div class="era">
@@ -262,8 +313,10 @@
       <p class="kicker">CONTACT</p>
       <p class="id-eyebrow">OPEN TO OPPORTUNITIES</p>
       <h2 class="h2" id="contact-title">有岗位或合作意向，<br>欢迎与我交流。</h2>
-      <p class="lede">坐标广州，期待以下方向机会：<br>· 求职：AI 产品经理 / AI 产品运营 / 用户增长岗位<br>· 合作：内容营销、达人业务相关 AI 产品项目<br>下方可获取简历或直接取得联系。</p>
+      <p class="lede">坐标广州，期待以下方向机会：<br>· 求职：AI 产品经理 / AI 产品运营 / 用户增长岗位<br>· 合作：内容营销、达人业务相关 AI 产品项目<br>简历、作品与联系方式都在下方。</p>
       <div class="contact-links">
+        <a class="btn btn--solid" href="/Personal_Portfolio_2D/assets/Teddy-Wu-Resume.pdf" download data-track="resume_download">下载简历 PDF <span class="ar">↘</span></a>
+        <a class="btn btn--link" href="/Personal_Portfolio_2D/#work" data-scene-link="work" data-track="hero_work">看代表作品 <span class="ar">↗</span></a>
         <a class="btn btn--link" href="/Personal_Portfolio_2D/profile/" data-track="profile_click">完整履历 <span class="ar">↗</span></a>
         <a class="btn btn--link" href="mailto:1502110191@qq.com?subject=From%20teddywu.site" data-track="email_click">发送邮件 <span class="ar">↗</span></a>
         <button class="btn btn--link" data-copy="TeddyGorrr" data-track="wechat_copy">复制微信号 <span class="ar">↗</span></button>
@@ -290,13 +343,13 @@
   <p class="rail-index"><span class="cur">01</span> <span class="tot">/ 04</span></p>
   <div class="rail-segs" role="group" aria-label="场景进度">
     <button class="rail-seg w10 is-current" data-scene-link="identity" aria-label="第 1 屏 我是谁" aria-current="true"><i></i></button>
-    <button class="rail-seg w18" data-scene-link="story" aria-label="第 2 屏 我和 AI 的故事"><i></i></button>
-    <button class="rail-seg w22" data-scene-link="trajectory" aria-label="第 3 屏 我的工作轨迹"><i></i></button>
+    <button class="rail-seg w22" data-scene-link="work" aria-label="第 2 屏 代表作品"><i></i></button>
+    <button class="rail-seg w16" data-scene-link="trajectory" aria-label="第 3 屏 工作轨迹"><i></i></button>
     <button class="rail-seg w06" data-scene-link="contact" aria-label="第 4 屏 联系我"><i></i></button>
   </div>
   <details class="rail-jump"><summary><span class="cur">01</span> / 04 · <span class="sum-label">IDENTITY</span></summary>
     <div class="rail-menu">
-      <a href="/Personal_Portfolio_2D/#identity" data-scene-link="identity">01 身份</a><a href="/Personal_Portfolio_2D/#story" data-scene-link="story">02 故事版</a>
+      <a href="/Personal_Portfolio_2D/#identity" data-scene-link="identity">01 身份</a><a href="/Personal_Portfolio_2D/#work" data-scene-link="work">02 作品</a>
       <a href="/Personal_Portfolio_2D/#trajectory" data-scene-link="trajectory">03 轨迹</a><a href="/Personal_Portfolio_2D/#contact" data-scene-link="contact">04 联系</a>
     </div></details>
   <p class="rail-name">IDENTITY</p>

@@ -211,6 +211,9 @@ html.no-js .scene:first-child, .stage.is-vertical .scene:first-child{border-top:
 html.no-js .scene-body, .stage.is-vertical .scene-body{overflow:visible;min-height:0}
 .stage.is-vertical .scene{scroll-margin-top:var(--header-h)}
 .stage.is-vertical .veil{display:none}
+/* In vertical (scroll) mode the fixed rail floats over the page end; reserve its
+   height so the last scene's footer can scroll clear of it. */
+.stage.is-vertical{padding-bottom:calc(var(--rail-h) + env(safe-area-inset-bottom))}
 .stage.is-vertical .scene .resolve,.stage.is-vertical .scene .resolve-copy,
 .stage.is-vertical .scene .resolve-focus,.stage.is-vertical .scene .resolve-view{animation:none}
 
@@ -324,6 +327,13 @@ html.no-js .scene-body, .stage.is-vertical .scene-body{overflow:visible;min-heig
 /* placeholder illustration blends into paper; drop this class when a real photo replaces it */
 .portrait-frame--illus img{background:var(--paper-1);mix-blend-mode:multiply;filter:none}
 .lede{max-width:38ch}
+/* 导语：一行说清从哪来、做成什么；max-width 保证最多两行，不折成三行挤掉下方内容 */
+.id-lead{margin:18px 0 0;max-width:42ch;font-family:var(--f-cjk);font-size:var(--body-s);
+  line-height:1.7;color:var(--text-secondary);text-wrap:pretty}
+/* 三个方向标签：mono 大写、字距拉开，纯文字间距分隔（不加竖线/边框） */
+.id-tags{display:flex;flex-wrap:wrap;gap:8px 30px;margin:16px 0 0;
+  font-family:var(--f-mono);font-size:var(--micro);letter-spacing:.14em;
+  text-transform:uppercase;color:var(--text-secondary)}
 @media (max-width:768px){
   .scene--identity .scene-pad{grid-template-columns:1fr;gap:28px}
   .portrait-frame{position:relative;inset:auto;aspect-ratio:4/5;max-height:340px}
@@ -349,7 +359,7 @@ html.no-js .scene-body, .stage.is-vertical .scene-body{overflow:visible;min-heig
   .switcher [role="tab"]{flex:0 0 auto;scroll-snap-align:start;padding-right:18px;margin-right:18px}
 }
 
-.work-panel{display:grid;grid-template-columns:7fr 5fr;gap:clamp(24px,3.4vw,56px);align-items:start;
+.work-panel{display:grid;grid-template-columns:1fr;gap:clamp(24px,3.4vw,56px);align-items:start;
   position:relative;z-index:1}
 .work-panel.is-live{grid-template-columns:4fr 8fr}
 .work-intro{display:grid;gap:12px;margin-bottom:clamp(16px,2.4vh,26px)}
@@ -540,7 +550,9 @@ select.field{height:40px;padding:0 10px;font-size:13px;font-family:var(--f-body)
   font-weight:600;color:var(--text-secondary);border-bottom:2px solid transparent;margin-bottom:-1px;transition:.2s}
 .tabs [role="tab"]:hover{color:var(--text-primary)}
 .tabs [role="tab"][aria-selected="true"]{color:var(--text-primary);border-bottom-color:var(--text-primary)}
-.career{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,2.4vw,36px);margin-top:clamp(20px,3vh,36px)}
+/* Four employers now, and the trajectory scene has to hold them inside one viewport -
+   4 columns wide, 2x2 below that, a stack on phones. */
+.career{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(14px,2vw,30px);margin-top:clamp(20px,3vh,36px)}
 .career-col{display:grid;gap:9px;align-content:start;padding-top:14px;border-top:1px solid var(--border)}
 .cc-org{display:flex;align-items:center;gap:9px}
 .cc-logo{width:22px;height:22px;flex:0 0 auto;object-fit:contain;background:#fff;
@@ -567,6 +579,7 @@ select.field{height:40px;padding:0 10px;font-size:13px;font-family:var(--f-body)
   border-left:2px solid var(--warn);background:color-mix(in srgb,var(--bg-surface) 55%,transparent)}
 .risk-note h5{font-family:var(--f-mono);font-size:var(--micro);letter-spacing:.08em;text-transform:uppercase;color:var(--text-secondary)}
 .risk-note p{font-family:var(--f-cjk);font-size:var(--body-s);line-height:1.7;color:var(--text-secondary)}
+@media (max-width:1280px){.career{grid-template-columns:1fr 1fr}}
 @media (max-width:1050px){.career{grid-template-columns:1fr 1fr}.methods{grid-template-columns:1fr}}
 @media (max-width:560px){.career{grid-template-columns:1fr}}
 
@@ -650,6 +663,33 @@ html.no-js .demo-input{border-right:0;border-bottom:1px solid var(--line-2)}
 .scene--work .app-metrics{padding:0 14px 14px;gap:6px}
 .scene--work .app-metrics div{padding:8px}
 .scene--work .panel{padding:12px}
+
+/* ---- 故事版横条：作品台主视觉 ----
+   5 格一行，卡高与宽度无关。deck.js contentFits() 是全有或全无——任一屏溢出，
+   整站就退回纵向滚动——所以 <1100px 走单行 flex + 横向滚动，而不是像 .story-grid
+   那样在 900px 塌成单列（pages.css 的 @media 900px 会重置 grid-area）。
+   这里刻意不复用 sb-c1…sb-c5 / story-grid：那些 grid-area 绑定 3+2 网格。 */
+.sb-strip{display:grid;
+  grid-template-columns:1fr 26px 1fr 26px 1fr 26px 1fr 26px 1fr;
+  gap:6px;align-items:stretch}
+/* flex/grid 子项默认 min-width:auto，会被 .sb-card 的 flex:0 0 200px 撑到 ~1150px，
+   结果是被 .scene-body 裁切而不是横向滚动。min-width:0 让 .sb-strip 的 overflow-x 真正生效。 */
+.scene--work .work-panel,.scene--work .work-left{min-width:0}
+.sb-strip .sb-arrow svg{height:20px}
+.sb-cta{margin-top:8px}
+.sb-cta .btn--solid{height:30px;padding:0 11px;font-size:12px;white-space:nowrap}
+.sb-cta .btn--link{font-size:12px;white-space:nowrap}
+@media (max-width:1099px){
+  .sb-strip{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x proximity;
+    scrollbar-width:none;padding-bottom:4px}
+  .sb-strip::-webkit-scrollbar{display:none}
+  .sb-strip>.sb-card{flex:0 0 200px;scroll-snap-align:start}
+  .sb-strip>.sb-arrow{flex:0 0 22px}
+}
+@media (max-width:768px){
+  .sb-strip{display:grid;grid-template-columns:1fr}
+  .sb-strip>.sb-arrow{display:none}
+}
 @media (max-height:760px){
   .scene--work .product-name{font-size:clamp(30px,3.6vw,44px)}
   .scene--work .work-thesis{font-size:14px}
@@ -701,11 +741,20 @@ html.no-js .demo-input{border-right:0;border-bottom:1px solid var(--line-2)}
   .scene--work .sw-state{margin-left:10px}
   .grid6{border-left:0}
   .cell{border-left:1px solid var(--border)}
+  /* The contact watermark bleeds off-canvas on desktop by design, but `.ghost--contact`
+     hardcodes its font-size, so the `--ghost:0px` phone kill switch never applies and it
+     overlaps the body copy. Hide it below the fold-width instead. */
+  .ghost--contact{display:none}
 }
 
 /* identity: keep the CJK headline on exactly two lines, never orphan a char */
 /* em not ch: ch is measured on the latin digit and would force CJK to wrap */
-.scene--identity .h2{max-width:10.5em;text-wrap:balance;flex:0 0 auto}
+/* font-size must track the column width, not viewport height: the 1.18fr column
+   is ~446px at vw=875 where --h2-cjk (6vh) computes to 59px — 9 glyphs × 59px
+   cannot fit, so the second line orphaned a char. 5vw keeps 「做成能运行的系统。」
+   on one line down to 360px viewports. */
+.scene--identity .h2{max-width:10.5em;text-wrap:balance;flex:0 0 auto;
+  font-size:clamp(30px,5vw,58px)}
 .scene--identity .name{line-height:.84}
 @media (max-height:920px){
   .scene--identity .name{font-size:clamp(64px,9.4vw,124px)}
@@ -718,6 +767,23 @@ html.no-js .demo-input{border-right:0;border-bottom:1px solid var(--line-2)}
   .scene--identity .name{font-size:clamp(56px,8.4vw,104px)}
   .scene--identity .h2{font-size:clamp(30px,4.1vw,48px)}
   .scene--identity .id-year{display:none}
+}
+
+/* Story + contact are the two tallest deck scenes. Identity/work/trajectory already
+   compress for short viewports; these two did not, so on a laptop-height window their
+   small overflow tripped deck.js contentFits() and dropped the whole page out of flip
+   mode into full-page scroll. Compress them on the same principle so flip mode holds
+   down to ~740px of viewport height. */
+@media (min-width:769px) and (max-height:860px){
+  .scene--story .scene-pad{padding-block:clamp(8px,1.3vh,16px);gap:clamp(6px,1.1vh,12px)}
+  .scene--story .sb-card{padding-block:clamp(7px,1.1vh,12px)}
+  .scene--story .sb-art{height:clamp(34px,5.2vh,52px)}
+  .scene--story .sb-card p{line-height:1.5;margin-block:clamp(4px,.8vh,8px)}
+  .scene--story .sb-launch{padding-block:clamp(12px,2vh,22px)}
+  .scene--contact .contact-pad{gap:clamp(14px,2.4vh,26px)}
+  .scene--contact .h2{font-size:clamp(38px,5.6vh,60px)}
+  .scene--contact .lede{line-height:1.6}
+  .scene--contact .contact-links{margin-top:clamp(8px,1.6vh,16px)}
 }
 
 /* ---- measured micro-interactions ---- */
@@ -2852,11 +2918,11 @@ body.doc{padding-top:var(--header-h);padding-bottom:0;overflow-x:clip}
   -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-bottom:1px solid transparent}
 .doc-head .nav{margin-left:auto}
 .doc-hero{padding:clamp(48px,9vh,96px) 0 clamp(32px,5vh,56px);
-  display:grid;grid-template-columns:7fr 5fr;gap:clamp(28px,4vw,64px);align-items:end}
+  display:grid;grid-template-columns:6fr 6fr;gap:clamp(28px,4vw,64px);align-items:end}
 .doc-hero .back{display:inline-block;margin-bottom:clamp(28px,6vh,64px);font-family:var(--f-mono);
   font-size:var(--micro);letter-spacing:.08em;text-transform:uppercase;color:var(--text-secondary)}
 .doc-hero .back:hover{color:var(--text-primary)}
-.doc-thesis{font-family:var(--f-cjk);font-size:clamp(19px,2vw,25px);font-weight:600;line-height:1.5;
+.doc-thesis{font-family:var(--f-cjk);font-size:clamp(18px,1.75vw,22px);font-weight:600;line-height:1.5;
   border-top:1px solid var(--text-primary);padding-top:18px}
 .doc-status{font-family:var(--f-mono);font-size:var(--micro);letter-spacing:.05em;
   text-transform:uppercase;color:var(--text-quiet);margin-top:14px}
@@ -3059,7 +3125,16 @@ body.doc{padding-top:var(--header-h);padding-bottom:0;overflow-x:clip}
 .scene--story .scene-pad{display:grid;gap:clamp(8px,1.4vh,14px);padding-block:clamp(10px,1.6vh,18px)}
 .scene--story .story{margin-top:0;padding:clamp(12px,1.9vh,20px) clamp(12px,2vw,26px) clamp(12px,1.8vh,18px)}
 .scene--story .story-kicker{margin-bottom:clamp(6px,1.1vh,12px)}
-.scene--story .story-grid{grid-template-rows:auto clamp(22px,3.4vh,36px) auto;gap:clamp(6px,1vh,12px) 8px}
+/* The home board must stay a compact 3-col x 3-row grid for the whole width range where
+   the deck is active (min-width:769px in deck.js). The base <=900px single-column reset
+   (specificity 0,1,0) would otherwise collapse it to a tall 5-row column at 769-900px,
+   which fails deck.js contentFits() and silently drops the whole page into vertical
+   scroll. Re-assert the full board here at the deck's own breakpoint; below 769px the
+   base single-column reset takes over for genuine phones. */
+@media (min-width:769px){
+  .scene--story .story-grid{grid-template-columns:1fr 46px 1fr 46px 1fr;
+    grid-template-rows:auto clamp(22px,3.4vh,36px) auto;gap:clamp(6px,1vh,12px) 8px}
+}
 .scene--story .sb-card{padding:clamp(9px,1.4vh,13px) 12px clamp(9px,1.3vh,12px)}
 .scene--story .sb-art{height:clamp(40px,6vh,58px)}
 .scene--story .sb-card p{margin-top:5px;margin-bottom:7px;line-height:1.6}
@@ -3114,6 +3189,9 @@ body.doc{padding-top:var(--header-h);padding-bottom:0;overflow-x:clip}
 @keyframes ccx-in { from { opacity: 0; transform: translateY(14px) scale(.985); } }
 .ccx-head { display: flex; align-items: center; gap: 16px; }
 .ccx-logo { width: 40px; height: 40px; border-radius: 8px; object-fit: contain; background: #fff; padding: 4px; flex: none; }
+/* Letter mark for an employer with no logo asset on file - same job as .cc-logo--mono,
+   scaled to the modal header. */
+.ccx-logo--mono { display: grid; place-items: center; padding: 0; background: var(--warm-500); color: var(--paper-1); font-family: var(--f-cjk); font-size: 19px; font-weight: 700; }
 .ccx-title { flex: 1; min-width: 0; }
 .ccx-kicker { margin: 0 0 4px; font-family: var(--f-mono); font-size: var(--caption); letter-spacing: .16em; color: var(--text-quiet); }
 .ccx-title h3 { margin: 0; font-size: clamp(19px, 2.4vw, 24px); color: var(--text-primary); font-weight: 650; display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px; }
@@ -3137,7 +3215,7 @@ body.doc{padding-top:var(--header-h);padding-bottom:0;overflow-x:clip}
 .pd-head h3 { margin: 0; font-size: clamp(19px, 2.4vw, 25px); color: var(--text-primary); font-weight: 650; }
 .pd-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
 .pd-card { text-align: left; background: var(--bg-page); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; padding: 0; cursor: pointer; color: var(--text-secondary); font: inherit; display: flex; flex-direction: column; transition: transform .2s, border-color .2s, box-shadow .2s; }
-.pd-card:hover, .pd-card:focus-visible { transform: translateY(-3px); border-color: var(--text-quiet); box-shadow: 0 16px 36px rgba(0,0,0,.28); }
+.pd-card:hover, .pd-card:focus-within { transform: translateY(-3px); border-color: var(--text-quiet); box-shadow: 0 16px 36px rgba(0,0,0,.28); }
 .pd-card img { width: 100%; height: auto; aspect-ratio: 16/9; object-fit: cover; object-position: top left; display: block; border-bottom: 1px solid var(--border); }
 .pd-body { padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
 .pd-body h4 { margin: 0; font-size: 16.5px; color: var(--text-primary); font-weight: 650; display: flex; align-items: baseline; gap: 9px; flex-wrap: wrap; }
@@ -3145,7 +3223,12 @@ body.doc{padding-top:var(--header-h);padding-bottom:0;overflow-x:clip}
 .pd-body p { margin: 0; font-size: 13px; line-height: 1.8; color: var(--text-secondary); }
 .pd-tags { display: flex; flex-wrap: wrap; gap: 7px; }
 .pd-tags span { font-family: var(--f-mono); font-size: 10.5px; letter-spacing: .04em; color: var(--text-quiet); border: 1px solid var(--border); border-radius: 999px; padding: 2px 9px; }
-.pd-go { margin-top: auto; font-size: 13px; color: var(--text-primary); font-weight: 600; display: inline-flex; gap: 6px; align-items: center; }
+.pd-actions { margin-top: auto; padding-top: 4px; display: flex; align-items: center; justify-content: space-between; gap: 10px 14px; flex-wrap: wrap; }
+.pd-go { font: inherit; background: none; border: 0; padding: 0; cursor: pointer; font-size: 13px; color: var(--text-primary); font-weight: 600; display: inline-flex; gap: 6px; align-items: center; }
+.pd-detail { font-size: 12.5px; font-weight: 600; color: var(--accent); display: inline-flex; gap: 5px; align-items: center; text-decoration: none; border-bottom: 1px solid transparent; padding: 2px 0; transition: border-color .18s; }
+.pd-detail:hover { border-bottom-color: currentColor; }
+.pd-detail b { font-weight: 400; transition: transform .18s; }
+.pd-detail:hover b { transform: translate(2px, -2px); }
 .pd-go b { font-weight: 400; transition: transform .18s; }
 .pd-card:hover .pd-go b { transform: translate(2px, -2px); }
 .pd-foot { margin: 18px 0 0; text-align: center; font-size: 12px; color: var(--text-quiet); }
@@ -3214,4 +3297,170 @@ body.doc{padding-top:var(--header-h);padding-bottom:0;overflow-x:clip}
   .scene--story .sb-chip{font-size:12.5px;padding:4px 11px}
   .scene--story .sb-launch-big{font-size:clamp(21px,2.9vh,28px)}
   .scene--story .sb-doodle{opacity:.6}
+}
+
+/* ============ LONG-FORM PREMIUM PASS (body.doc) ============ */
+/* Chapter marker on every section kicker. */
+.doc .sec-kicker{display:flex;align-items:center;gap:10px;
+  font-family:var(--f-mono);font-size:var(--micro);letter-spacing:.14em;
+  text-transform:uppercase;color:var(--text-quiet)}
+.doc .sec-kicker::before{content:'';flex:none;width:9px;height:9px;
+  background:var(--signal-500);border:1.4px solid var(--ink-900);transform:rotate(45deg)}
+
+/* Priced-problem stats become a highlighted data band. */
+.doc .cost{border-top:2px solid var(--text-primary);padding-top:20px;
+  gap:clamp(16px,2.4vw,36px)}
+.doc .cost div{flex:1 1 118px;min-width:104px;position:relative;padding-left:15px}
+.doc .cost div::before{content:'';position:absolute;left:0;top:3px;bottom:3px;width:2px;
+  background:var(--signal-500)}
+.doc .cost b{font-size:clamp(23px,2.9vw,36px);color:var(--text-primary)}
+
+/* Five-step pipeline reads as a system diagram: a spine links numbered nodes. */
+.doc .flow{position:relative;margin-top:8px}
+.doc .flow::before{content:'';position:absolute;left:26px;top:14px;bottom:26px;width:2px;
+  background:var(--border)}
+.doc .flow-step{border-top:0;padding-block:clamp(16px,2.6vh,26px)}
+.doc .flow-n{position:relative;z-index:1;display:grid;place-items:center;width:52px;height:52px;
+  font-family:var(--f-mono);font-size:13px;letter-spacing:0;color:var(--ink-900);
+  background:var(--paper-1);border:1.6px solid var(--ink-900);border-radius:50%}
+
+/* Results rows: bigger primary metric, a quiet hover affordance. */
+.doc .res-row{display:grid;grid-template-columns:1.45fr 1fr 2.1fr;padding-inline:10px;margin-inline:-10px;border-radius:8px;
+  transition:background .18s ease}
+.doc .res-row:hover{background:color-mix(in srgb,var(--signal-500) 7%,transparent)}
+.doc .res-row b{font-size:clamp(18px,2.1vw,26px);white-space:nowrap}
+
+/* ============ MOBILE · QC CONSOLE REFLOW (<=760px) ============
+   The QC demo is a desktop 3-column console (brand sidebar / main / config).
+   Crammed into a phone modal it collapses to vertical text and clipped panels.
+   Below the modal's usable width we restack it as one scrollable column:
+   header, a horizontal brand chip scroller, the main workspace, then config. */
+@media (max-width:760px){
+  .sb-modal{padding:0}
+  .sb-modal-panel{width:100%;height:100dvh;gap:0}
+  .sb-modal-bar{padding:10px 14px;gap:12px}
+  .sb-modal-bar .t{font-size:10px;letter-spacing:.08em;line-height:1.3;min-width:0;
+    overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+  .sb-modal-close{height:34px;padding:0 12px;flex:none}
+  .sb-modal .demo-host{height:auto;flex:1 1 auto;min-height:0;overflow:auto;-webkit-overflow-scrolling:touch;background:var(--qc-bg)}
+  .qcapp,.qcapp .qc-shell{height:auto;min-height:100%}
+  .qcapp .qc-appinner,.qcapp .qc-layout{
+    display:grid;grid-template-columns:1fr;
+    grid-template-rows:auto auto auto auto;
+    grid-template-areas:"header" "sidebar" "main" "config";
+    height:auto;min-height:100%;overflow:visible}
+  .qcapp .qc-appinner.qc-layout--no-config,.qcapp .qc-layout.qc-layout--no-config{
+    grid-template-columns:1fr;grid-template-areas:"header" "sidebar" "main"}
+  .qcapp .qc-top-nav{position:sticky;top:0}
+  .qcapp .qc-brand-sidebar{border-right:0;border-bottom:1px solid var(--qc-border);overflow:visible}
+  .qcapp .qc-brand-sidebar-header{display:none}
+  .qcapp .qc-brand-list{flex-direction:row;overflow-x:auto;overflow-y:hidden;gap:8px;
+    padding:10px 14px;-webkit-overflow-scrolling:touch}
+  .qcapp .qc-brand-item{width:auto;flex:0 0 auto}
+  .qcapp .qc-brand-cn{display:none}
+  .qcapp .qc-main-workspace{overflow:visible}
+  .qcapp .qc-main-workspace-left{max-height:none;overflow:visible}
+  .qcapp .qc-config-panel{border-left:0;border-top:1px solid var(--qc-border);overflow:visible}
+}
+
+/* Mobile QC: let the single column actually shrink to the viewport. The 1fr tracks
+   default to min-width:auto, so the fixed 450px doc-preview column and the dual
+   row layout forced the whole panel ~2500px wide. Stack the dual workspace and
+   zero out the min-widths. */
+@media (max-width:760px){
+  .qcapp .qc-appinner,.qcapp .qc-layout{max-width:100%}
+  .qcapp .qc-brand-sidebar,.qcapp .qc-main-workspace,.qcapp .qc-config-panel{min-width:0}
+  .qcapp .qc-main-workspace--dual{flex-direction:column}
+  .qcapp .qc-doc-preview-column{width:auto;flex-shrink:1;position:static;max-height:none}
+}
+
+/* Mobile QC top-nav: config is always shown below main, so the toggle is redundant.
+   Hide it, keep the guide compact, and stop the title from wrapping character-by-character. */
+@media (max-width:760px){
+  .qcapp .qc-top-nav{padding:0 12px;gap:8px}
+  .qcapp .qc-top-nav-left{min-width:0;flex:1}
+  .qcapp .qc-top-nav-title{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:15px}
+  .qcapp .qc-top-nav-title span{display:none}
+  .qcapp .qc-nav-toggle-btn{display:none}
+  .qcapp .qc-nav-guide-btn{white-space:nowrap;flex:none}
+}
+
+/* Mobile QC step indicator: centered + 48px gaps + 60px connectors overflowed a 390px
+   frame and got clipped both edges. Compact it to fit. */
+@media (max-width:760px){
+  .qcapp .qc-step-indicator{justify-content:flex-start;gap:10px;padding:12px 4px}
+  .qcapp .qc-step{gap:6px}
+  .qcapp .qc-step-number{width:24px;height:24px;font-size:12px}
+  .qcapp .qc-step-label{font-size:11px}
+  .qcapp .qc-step-connector{width:16px}
+}
+
+/* Mobile: the identity eyebrow is a long mono, wide-tracked line; on a phone it orphaned
+   "GUANGZHOU" onto its own line. Tighten tracking and let the browser avoid the orphan. */
+@media (max-width:480px){
+  .id-eyebrow{letter-spacing:.01em;text-wrap:pretty}
+}
+
+/* Narrow phones: the doc-hero thesis is full-width and its 2nd sentence wrapped to a
+   1-char tail. A slightly smaller size lets each sentence sit on its own line. */
+@media (max-width:600px){
+  .doc-thesis{font-size:17px}
+}
+
+/* ============ QC STEP INDICATOR: fit any container width ============
+   The console is embedded both in a full-width modal and in the work-page
+   7fr column (~700px), where the 3-col layout squeezes main to ~370px. The
+   stepper's fixed 48px gaps + 60px connectors overflowed and got clipped
+   centered at every one of those widths. Make .qcapp a size container and let
+   the stepper scale to ITS width, with a horizontal-scroll last resort. */
+.qcapp .qc-main-workspace{container-type:inline-size}
+.qcapp .qc-step-indicator{
+  gap:clamp(8px,5cqw,48px);
+  justify-content:center;
+  flex-wrap:nowrap;
+  overflow-x:auto;
+  scrollbar-width:none;
+  padding-inline:clamp(4px,2cqw,16px)}
+.qcapp .qc-step-indicator::-webkit-scrollbar{display:none}
+.qcapp .qc-step-indicator>div{flex:0 0 auto}
+.qcapp .qc-step{flex:0 0 auto}
+.qcapp .qc-step-connector{width:auto;flex:0 1 60px;min-width:12px}
+@media (max-width:760px){
+  /* single-column reflow already gives main the full width; keep the stepper compact */
+  .qcapp .qc-step-indicator{gap:clamp(8px,4cqw,16px)}
+}
+
+/* The QC console also embeds in the work-page column (~700px) where the viewport is
+   wide but the container is narrow, so the phone @media never fires and the 3-col
+   layout stays cramped. Re-run the single-column reflow off a container query keyed to
+   the app's OWN width, covering both the narrow modal and the narrow work embed. */
+.qcapp{container-type:inline-size;container-name:qc}
+@container qc (max-width:760px){
+  .qcapp .qc-appinner,.qcapp .qc-layout{
+    grid-template-columns:1fr;grid-template-rows:auto auto auto auto;
+    grid-template-areas:"header" "sidebar" "main" "config";
+    height:auto;min-height:100%;overflow:visible}
+  .qcapp .qc-appinner.qc-layout--no-config,.qcapp .qc-layout.qc-layout--no-config{
+    grid-template-columns:1fr;grid-template-areas:"header" "sidebar" "main"}
+  .qcapp .qc-brand-sidebar{border-right:0;border-bottom:1px solid var(--qc-border);overflow:visible;min-width:0}
+  .qcapp .qc-brand-sidebar-header{display:none}
+  .qcapp .qc-brand-list{flex-direction:row;overflow-x:auto;overflow-y:hidden;gap:8px;padding:10px 14px;-webkit-overflow-scrolling:touch}
+  .qcapp .qc-brand-item{width:auto;flex:0 0 auto}
+  .qcapp .qc-brand-cn{display:none}
+  .qcapp .qc-main-workspace{overflow:visible;min-width:0}
+  .qcapp .qc-main-workspace--dual{flex-direction:column}
+  .qcapp .qc-main-workspace-left{max-height:none;overflow:visible}
+  .qcapp .qc-doc-preview-column{width:auto;flex-shrink:1;position:static;max-height:none}
+  .qcapp .qc-config-panel{border-left:0;border-top:1px solid var(--qc-border);overflow:visible;min-width:0}
+}
+
+/* Phones: even with cqw gaps the 3 nowrap labels + circles + connectors bottomed out
+   around ~330px, wider than a ~270-310px frame at <=430px, so the ends clipped.
+   Shrink the circles, labels, step gaps and connector minimums so all three steps fit. */
+@media (max-width:430px){
+  .qcapp .qc-step-indicator{gap:clamp(2px,1.8cqw,8px);padding-inline:0}
+  .qcapp .qc-step{gap:4px}
+  .qcapp .qc-step-number{width:17px;height:17px;font-size:10px}
+  .qcapp .qc-step-label{font-size:10px}
+  .qcapp .qc-step-connector{min-width:3px;flex-basis:10px}
 }
