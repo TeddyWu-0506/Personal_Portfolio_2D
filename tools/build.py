@@ -392,6 +392,30 @@ def check():
             for u in stray[:8]: print('      ', u)
             bad += 1
 
+    # og:image and og:url are absolutized above, so they never look like a root-absolute
+    # ref and the scan above cannot see them. A missing og:image still passes every other
+    # check while the site quietly shares blank cards - which is how the home card shipped
+    # as a 404 next to a mis-named copy of itself. Resolve the URL path back into dist,
+    # through unbase() so the check holds on a project site too.
+    OG_URL = re.compile('<meta property="og:(?:image|url)" content="(?:https?://[^/]+)?(/[^"]*)"')
+    social_missing = []
+    for p in glob.glob(os.path.join(tmp, '**/*.html'), recursive=True):
+        body = open(p, encoding='utf-8').read()
+        for u in OG_URL.findall(body):
+            path = unbase(u)
+            if not path or path == '/':
+                continue                      # the home og:url points at the site root
+            tgt = os.path.join(tmp, path.lstrip('/'))
+            if not (os.path.exists(tgt) or os.path.exists(tgt + '.html')
+                    or os.path.exists(os.path.join(tgt, 'index.html'))):
+                social_missing.append((os.path.relpath(p, tmp), u))
+    if social_missing:
+        print('   BROKEN og:image/og:url (%d):' % len(social_missing))
+        for rel, u in social_missing[:8]: print('      ', rel, '->', u)
+        bad += 1
+    else:
+        print('   all og:image/og:url targets resolve in dist')
+
     # A relative og:image/og:url is the kind of bug that passes every local test and only
     # shows up as a blank card in WeChat or Slack weeks later. The loose-vs-strict count
     # also catches a malformed tag, which a relativity check alone would wave through.
@@ -510,7 +534,15 @@ def check():
         # Count on lstripped lines: `out.strip()` above eats the first line's indent, so a
         # naive substring count under-reports coverage by exactly one claim.
         checked = sum(1 for ln in out.splitlines() if ln.lstrip().startswith('OK'))
-        print('   resume PDF agrees with the fact table (%d claims checked)' % checked)
+        warns = [ln.strip() for ln in out.splitlines() if 'WARN' in ln]
+        if warns:
+            # Never bury this under "agrees with the fact table" - a recruiter who opens
+            # the CV and the site and sees two different end dates is the exact failure
+            # PLAN 872 calls the most expensive one on this project.
+            print('   resume PDF agrees on %d metric(s), BUT the CV and the site disagree:' % checked)
+            for w in warns: print('     ', w)
+        else:
+            print('   resume PDF agrees with the fact table (%d claims checked)' % checked)
 
     clean(tmp)
     print('   invariants hold' if not bad and not unresolved else '   INVARIANT VIOLATION')

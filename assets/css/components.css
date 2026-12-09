@@ -51,6 +51,13 @@
 /* placeholder illustration blends into paper; drop this class when a real photo replaces it */
 .portrait-frame--illus img{background:var(--paper-1);mix-blend-mode:multiply;filter:none}
 .lede{max-width:38ch}
+/* 导语：一行说清从哪来、做成什么；max-width 保证最多两行，不折成三行挤掉下方内容 */
+.id-lead{margin:18px 0 0;max-width:42ch;font-family:var(--f-cjk);font-size:var(--body-s);
+  line-height:1.7;color:var(--text-secondary);text-wrap:pretty}
+/* 三个方向标签：mono 大写、字距拉开，纯文字间距分隔（不加竖线/边框） */
+.id-tags{display:flex;flex-wrap:wrap;gap:8px 30px;margin:16px 0 0;
+  font-family:var(--f-mono);font-size:var(--micro);letter-spacing:.14em;
+  text-transform:uppercase;color:var(--text-secondary)}
 @media (max-width:768px){
   .scene--identity .scene-pad{grid-template-columns:1fr;gap:28px}
   .portrait-frame{position:relative;inset:auto;aspect-ratio:4/5;max-height:340px}
@@ -76,7 +83,7 @@
   .switcher [role="tab"]{flex:0 0 auto;scroll-snap-align:start;padding-right:18px;margin-right:18px}
 }
 
-.work-panel{display:grid;grid-template-columns:7fr 5fr;gap:clamp(24px,3.4vw,56px);align-items:start;
+.work-panel{display:grid;grid-template-columns:1fr;gap:clamp(24px,3.4vw,56px);align-items:start;
   position:relative;z-index:1}
 .work-panel.is-live{grid-template-columns:4fr 8fr}
 .work-intro{display:grid;gap:12px;margin-bottom:clamp(16px,2.4vh,26px)}
@@ -267,7 +274,9 @@ select.field{height:40px;padding:0 10px;font-size:13px;font-family:var(--f-body)
   font-weight:600;color:var(--text-secondary);border-bottom:2px solid transparent;margin-bottom:-1px;transition:.2s}
 .tabs [role="tab"]:hover{color:var(--text-primary)}
 .tabs [role="tab"][aria-selected="true"]{color:var(--text-primary);border-bottom-color:var(--text-primary)}
-.career{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,2.4vw,36px);margin-top:clamp(20px,3vh,36px)}
+/* Four employers now, and the trajectory scene has to hold them inside one viewport -
+   4 columns wide, 2x2 below that, a stack on phones. */
+.career{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(14px,2vw,30px);margin-top:clamp(20px,3vh,36px)}
 .career-col{display:grid;gap:9px;align-content:start;padding-top:14px;border-top:1px solid var(--border)}
 .cc-org{display:flex;align-items:center;gap:9px}
 .cc-logo{width:22px;height:22px;flex:0 0 auto;object-fit:contain;background:#fff;
@@ -294,6 +303,7 @@ select.field{height:40px;padding:0 10px;font-size:13px;font-family:var(--f-body)
   border-left:2px solid var(--warn);background:color-mix(in srgb,var(--bg-surface) 55%,transparent)}
 .risk-note h5{font-family:var(--f-mono);font-size:var(--micro);letter-spacing:.08em;text-transform:uppercase;color:var(--text-secondary)}
 .risk-note p{font-family:var(--f-cjk);font-size:var(--body-s);line-height:1.7;color:var(--text-secondary)}
+@media (max-width:1280px){.career{grid-template-columns:1fr 1fr}}
 @media (max-width:1050px){.career{grid-template-columns:1fr 1fr}.methods{grid-template-columns:1fr}}
 @media (max-width:560px){.career{grid-template-columns:1fr}}
 
@@ -377,6 +387,33 @@ html.no-js .demo-input{border-right:0;border-bottom:1px solid var(--line-2)}
 .scene--work .app-metrics{padding:0 14px 14px;gap:6px}
 .scene--work .app-metrics div{padding:8px}
 .scene--work .panel{padding:12px}
+
+/* ---- 故事版横条：作品台主视觉 ----
+   5 格一行，卡高与宽度无关。deck.js contentFits() 是全有或全无——任一屏溢出，
+   整站就退回纵向滚动——所以 <1100px 走单行 flex + 横向滚动，而不是像 .story-grid
+   那样在 900px 塌成单列（pages.css 的 @media 900px 会重置 grid-area）。
+   这里刻意不复用 sb-c1…sb-c5 / story-grid：那些 grid-area 绑定 3+2 网格。 */
+.sb-strip{display:grid;
+  grid-template-columns:1fr 26px 1fr 26px 1fr 26px 1fr 26px 1fr;
+  gap:6px;align-items:stretch}
+/* flex/grid 子项默认 min-width:auto，会被 .sb-card 的 flex:0 0 200px 撑到 ~1150px，
+   结果是被 .scene-body 裁切而不是横向滚动。min-width:0 让 .sb-strip 的 overflow-x 真正生效。 */
+.scene--work .work-panel,.scene--work .work-left{min-width:0}
+.sb-strip .sb-arrow svg{height:20px}
+.sb-cta{margin-top:8px}
+.sb-cta .btn--solid{height:30px;padding:0 11px;font-size:12px;white-space:nowrap}
+.sb-cta .btn--link{font-size:12px;white-space:nowrap}
+@media (max-width:1099px){
+  .sb-strip{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x proximity;
+    scrollbar-width:none;padding-bottom:4px}
+  .sb-strip::-webkit-scrollbar{display:none}
+  .sb-strip>.sb-card{flex:0 0 200px;scroll-snap-align:start}
+  .sb-strip>.sb-arrow{flex:0 0 22px}
+}
+@media (max-width:768px){
+  .sb-strip{display:grid;grid-template-columns:1fr}
+  .sb-strip>.sb-arrow{display:none}
+}
 @media (max-height:760px){
   .scene--work .product-name{font-size:clamp(30px,3.6vw,44px)}
   .scene--work .work-thesis{font-size:14px}
@@ -436,7 +473,12 @@ html.no-js .demo-input{border-right:0;border-bottom:1px solid var(--line-2)}
 
 /* identity: keep the CJK headline on exactly two lines, never orphan a char */
 /* em not ch: ch is measured on the latin digit and would force CJK to wrap */
-.scene--identity .h2{max-width:10.5em;text-wrap:balance;flex:0 0 auto}
+/* font-size must track the column width, not viewport height: the 1.18fr column
+   is ~446px at vw=875 where --h2-cjk (6vh) computes to 59px — 9 glyphs × 59px
+   cannot fit, so the second line orphaned a char. 5vw keeps 「做成能运行的系统。」
+   on one line down to 360px viewports. */
+.scene--identity .h2{max-width:10.5em;text-wrap:balance;flex:0 0 auto;
+  font-size:clamp(30px,5vw,58px)}
 .scene--identity .name{line-height:.84}
 @media (max-height:920px){
   .scene--identity .name{font-size:clamp(64px,9.4vw,124px)}

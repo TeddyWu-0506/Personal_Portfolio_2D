@@ -20,4 +20,18 @@ RULES = {
  'scale.creators': [r'(?<![\d.])200\+(?= 达人| 博主| 位|筛选|达人筛选| 达人筛选)'],
  'scale.spend':    [r'100W\+'],
  'problem.volume': [r'(?<![\d.])600 条'],
+ # Employment spans and titles. PLAN 872 puts a CV/site mismatch at the top of the
+ # "most expensive mistakes" list, and a date is exactly the kind of thing that gets
+ # edited in one place and forgotten in the other three. '2024.09 — 至今' going stale
+ # the moment a role ends is the failure these rules exist to catch.
+ 'career.ali.role':  [r'用户增长运营 PMO'],
+ 'career.ali.range': [r'2026\.10 — 至今'],
+ 'career.pub.role':  [r'Senior Media Executive / AIPM'],
+ 'career.pub.range': [r'2024\.09 — 2026\.09\.30'],
+ 'career.bf.role':   [r'高级客户执行'],
+ 'career.bf.range':  [r'2023\.04 — 2024\.07'],
+ # lookbehind: '客户执行' is a suffix of '高级客户执行', and a bare substring rule would
+ # flag the BlueFocus title as a leak of the Moli one every single build.
+ 'career.ml.role':   [r'(?<!高级)客户执行'],
+ 'career.ml.range':  [r'2021\.11 — 2023\.03'],
 }

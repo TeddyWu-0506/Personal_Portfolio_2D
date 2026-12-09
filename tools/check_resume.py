@@ -29,6 +29,22 @@ MUST_AGREE = {
     'match.pool':     [r'匹配率\s*(?P<n>\d+)%'],
 }
 
+# Employment spans and titles. These WARN instead of failing: the CV is a hand-exported
+# binary with no source in this repo, so nobody can regenerate it from here, and a hard
+# failure would turn every unrelated build red until the owner re-exports by hand. A
+# silent pass is the one outcome worse than a warning - PLAN 872 names a CV/site mismatch
+# the most expensive mistake on this project - so the disagreement gets named out loud
+# instead of being quietly absorbed into "resume cross-check: 0 issue(s)".
+SHOULD_AGREE = [
+    'career.ali.range', 'career.pub.range', 'career.bf.range', 'career.ml.range',
+    'career.ali.role', 'career.pub.role', 'career.bf.role', 'career.ml.role',
+]
+
+
+def squash(s):
+    """Collapse spacing around dash-likes so '2024.09 — 至今' and '2024.09—至今' agree."""
+    return re.sub(r'\s*([—–\-~至]+)\s*', r'\1', re.sub(r'\s+', ' ', s)).strip()
+
 
 def pdf_text():
     try:
@@ -82,7 +98,13 @@ def main():
         if got != want:
             bad += 1
         print('%s %-16s PDF %-10r  site %-10r' % (flag, key, hit.group(0).strip(), facts[key]))
-    print('resume cross-check: %d issue(s)' % bad)
+    # CV/site drift on spans and titles. Reported, never fatal - see SHOULD_AGREE.
+    hay = squash(text)
+    stale = [(k, facts[k]) for k in SHOULD_AGREE
+             if k in facts and squash(facts[k]) not in hay]
+    for key, want in stale:
+        print('  WARN     %-16s site says %r, the PDF never states it' % (key, want))
+    print('resume cross-check: %d issue(s), %d span/title warning(s)' % (bad, len(stale)))
     return 1 if bad else 0
 
 
