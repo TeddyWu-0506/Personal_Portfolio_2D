@@ -11,6 +11,7 @@ Run:  python3 tools/build.py            build
                                         render is lossless vs. git HEAD
 """
 import json, os, re, shutil, subprocess, sys, glob
+from urllib.parse import urlsplit
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from facts_rules import RULES
 
@@ -58,6 +59,14 @@ TOKEN = re.compile(r'@@([\w.]+)@@')
 REF_HTML = re.compile('(?:href|src)="(/[^"#?]+)')
 REF_JS = re.compile(r"""fetch\(['"](/[^'"]+)['"]\)""")
 REF_CSS = re.compile(r"""url\(['"]?(/[^'")]+)""")
+# The rewrite surface for a deployment that lives below the origin (a GitHub Pages
+# project site). Kept beside the --check patterns so the two cannot drift: whatever
+# apply_base() prefixes is exactly what the stray check below looks for.
+REF_ATTR = re.compile(r'(\b(?:href|src|poster|action)=)(["\'])(/(?!/)[^"\']*)\2')
+REF_SRCSET = re.compile(r'(\b(?:srcset|imagesrcset)=)(["\'])([^"\']*)\2')
+SRCSET_VALUE = re.compile(r'(?:srcset|imagesrcset)="([^"]*)"')
+REF_JS_STR = re.compile(r"""(['"])(/(?!/)(?:assets|work|profile|demo)[^'"]*)\1""")
+REF_CSS_URL = re.compile(r"""url\(\s*(['"]?)(/(?!/)[^'")]+)\1\s*\)""")
 # Crawlers resolve og:image and og:url against nothing at all - a leading slash is simply
 # dropped, and the card renders without its picture. Sources keep writing /assets/... so a
 # domain move costs no edits; the build is where those become absolute.
@@ -86,14 +95,23 @@ def detect_site_url(env=os.environ):
         repo = (env.get('GITHUB_REPOSITORY') or '').strip()
         if repo:
             owner, _, name = repo.partition('/')
-            owner, name = owner.lower(), name.lower()
-            if name == owner + '.github.io':
-                return 'https://' + name
+            # The owner becomes a subdomain (case-insensitive); the repo name becomes a
+            # URL path, and GitHub Pages paths are case-sensitive. Lowercasing it sent the
+            # build to /personal_porfoilo_2d, which 404s against /Personal_Porfoilo_2D.
+            owner = owner.lower()
+            if name.lower() == owner + '.github.io':
+                return 'https://' + owner + '.github.io'
             return 'https://' + owner + '.github.io/' + name
     return DEV_FALLBACK
 
 
 SITE_URL = detect_site_url()
+# The deployment's path below the origin: '' at an apex or custom domain, and the repo
+# name for a GitHub Pages project site. Authored sources write every asset and nav link
+# root-absolute (/assets/...), which only resolves at the apex; the build is the one place
+# that knows where the site actually lives, so it prefixes the deployed tree here. Without
+# this a project-site deployment serves HTML but 404s every stylesheet, module and image.
+BASE = urlsplit(SITE_URL).path.rstrip('/')
 
 
 def render(text, facts=FACTS):
@@ -131,6 +149,64 @@ def stamp_sitemap(text):
 
 def absolutize(text):
     return OG_REL.sub(lambda m: m.group(1) + SITE_URL + m.group(2) + m.group(3) + m.group(4), text)
+
+
+def with_base(url):
+    if not BASE or not url.startswith('/') or url.startswith('//'):
+        return url
+    return BASE + url
+
+
+def prefix_srcset(value):
+    return re.sub(r'(^|,)(\s*)(/(?!/))',
+                  lambda m: m.group(1) + m.group(2) + BASE + m.group(3), value)
+
+
+def prefix_html(text):
+    if not BASE:
+        return text
+    text = REF_ATTR.sub(
+        lambda m: m.group(1) + m.group(2) + with_base(m.group(3)) + m.group(2), text)
+    return REF_SRCSET.sub(
+        lambda m: m.group(1) + m.group(2) + prefix_srcset(m.group(3)) + m.group(2), text)
+
+
+def prefix_js(text):
+    if not BASE:
+        return text
+    return REF_JS_STR.sub(lambda m: m.group(1) + with_base(m.group(2)) + m.group(1), text)
+
+
+def prefix_css(text):
+    if not BASE:
+        return text
+    return REF_CSS_URL.sub(
+        lambda m: 'url(' + m.group(1) + with_base(m.group(2)) + m.group(1) + ')', text)
+
+
+def prefix_manifest(text):
+    if not BASE:
+        return text
+    return re.sub(r'("(?:start_url|src)":\s*")(/(?!/)[^"]*)(")',
+                  lambda m: m.group(1) + with_base(m.group(2)) + m.group(3), text)
+
+
+def apply_base(outdir):
+    for dirpath, _, filenames in os.walk(outdir):
+        for f in filenames:
+            p = os.path.join(dirpath, f)
+            if f.endswith('.html'):
+                body = open(p, encoding='utf-8').read()
+                open(p, 'w', encoding='utf-8').write(prefix_html(body))
+            elif f.endswith('.js'):
+                body = open(p, encoding='utf-8').read()
+                open(p, 'w', encoding='utf-8').write(prefix_js(body))
+            elif f.endswith('.css'):
+                body = open(p, encoding='utf-8').read()
+                open(p, 'w', encoding='utf-8').write(prefix_css(body))
+            elif f.endswith('.webmanifest'):
+                body = open(p, encoding='utf-8').read()
+                open(p, 'w', encoding='utf-8').write(prefix_manifest(body))
 
 
 def clean(p):
@@ -214,6 +290,7 @@ def build(outdir):
         body = CSS_LINK_RE.sub(collapse, body)
         open(d, 'w', encoding='utf-8').write(body)
 
+    apply_base(outdir)
     return outdir
 
 
@@ -274,9 +351,21 @@ def check():
         for p in glob.glob(os.path.join(tmp, '**/*.' + ext), recursive=True):
             body = open(p, encoding='utf-8').read()
             refs |= {(os.path.relpath(p, tmp), u) for u in pat.findall(body)}
+            if ext == 'html':
+                for value in SRCSET_VALUE.findall(body):
+                    for part in value.split(','):
+                        u = part.strip().split()[0] if part.strip() else ''
+                        if u.startswith('/'):
+                            refs.add((os.path.relpath(p, tmp), u))
+
+    def unbase(u):
+        if BASE and (u == BASE or u.startswith(BASE + '/')):
+            return u[len(BASE):] or '/'
+        return u
+
     missing = []
     for rel, u in sorted(refs):
-        tgt = os.path.join(tmp, u.lstrip('/'))
+        tgt = os.path.join(tmp, unbase(u).lstrip('/'))
         if os.path.exists(tgt):
             continue
         if u.endswith('/') and (os.path.exists(os.path.join(tgt, 'index.html'))
@@ -291,6 +380,17 @@ def check():
         bad += 1
     else:
         print('   all %d root-absolute refs resolve in dist' % len(refs))
+
+    # A project-site deployment resolves root-absolute paths at the origin, not at the
+    # repo's sub-path, so an unprefixed /assets/... is a 404 in production even though it
+    # resolves in dist. Fail the build if any reference survived the rewrite.
+    if BASE:
+        stray = sorted({u for _, u in refs
+                        if not (u == BASE or u.startswith(BASE + '/'))})
+        if stray:
+            print('   REF WITHOUT DEPLOY BASE %r (%d):' % (BASE, len(stray)))
+            for u in stray[:8]: print('      ', u)
+            bad += 1
 
     # A relative og:image/og:url is the kind of bug that passes every local test and only
     # shows up as a blank card in WeChat or Slack weeks later. The loose-vs-strict count

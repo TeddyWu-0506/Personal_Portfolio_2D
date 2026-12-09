@@ -14,7 +14,7 @@ os.chdir(ROOT)
 sys.path.insert(0, os.path.join(ROOT, 'tools'))
 # build.py owns the fact table, the token render and the deploy URL. Importing it keeps
 # 'where does this site live' and 'who owns 85%' down to exactly one answer.
-from build import SITE_URL, render
+from build import SITE_URL, BASE, render
 
 CSS_SRC = 'dist/assets/css/site.css'   # build.py already flattened the cascade
 # load order matters: dependencies first, entry last.
@@ -25,6 +25,10 @@ JS = ['analytics.js', 'engine-review.js', 'engine-match.js',
 DATA = ['creators.json', 'rules.json', 'demo-samples.json']
 # Same knob as build.py: whatever the build targets is what the offline file links to.
 SITE = SITE_URL
+# build.py prefixes every root-absolute URL with the deployment's sub-path ('' at an
+# apex). Every pattern below accepts that prefix, so the offline bundle inlines the same
+# bytes wherever the site is hosted instead of depending on the build target.
+B = re.escape(BASE or '')
 MIME = {'woff2': 'font/woff2', 'jpg': 'image/jpeg', 'png': 'image/png', 'svg': 'image/svg+xml'}
 
 
@@ -76,13 +80,13 @@ def build():
     html = open('dist/index.html', encoding='utf-8').read()
 
     css = open(CSS_SRC, encoding='utf-8').read()
-    css = re.sub(r"url\('/assets/fonts/([^']+)'\)",
-                 lambda m: 'url(' + data_uri('assets/fonts/' + m.group(1)) + ')', css)
+    css = re.sub(r"""url\(\s*(['"])(?:%s)?/assets/fonts/([^'"]+)\1\s*\)""" % B,
+                 lambda m: 'url(' + data_uri('assets/fonts/' + m.group(2)) + ')', css)
     links = re.compile(r'\s*<link rel="(?:preload|stylesheet)"[^>]*assets/(?:css|fonts)/[^>]*>')
     html = links.sub('', html)
     html = html.replace('</head>', '<style>\n' + css + '\n</style>\n</head>')
 
-    html = re.sub(r'<img src="/assets/img/(portrait-\d+\.jpg)"[^>]*>',
+    html = re.sub(r'<img src="(?:%s)?/assets/img/(portrait-\d+\.jpg)"[^>]*>' % B,
                   lambda m: '<img src="' + data_uri('assets/img/' + m.group(1))
                             + '" alt="Teddy Wu 的肖像照" width="849" height="849" decoding="async">', html)
     # An inline data-URI icon: dropping the <link> makes the browser fall back to
@@ -95,13 +99,15 @@ def build():
     html = re.sub(r'<link rel="preload"[^>]*>', '', html)
 
     # root-relative links cannot resolve under file://; send them to the live site
-    html = re.sub(r'(href|src)="/(work|profile|demo)([^"]*)"',
+    html = re.sub(r'(href|src)="(?:%s)?/(work|profile|demo)([^"]*)"' % B,
                   lambda m: '%s="%s/%s%s"' % (m.group(1), SITE, m.group(2), m.group(3)), html)
-    html = html.replace('href="/#', 'href="%s/#' % SITE).replace('href="/"', 'href="%s/"' % SITE)
+    html = re.sub(r'href="(?:%s)?/#([^"]*)"' % B,
+                  lambda m: 'href="%s/#%s"' % (SITE, m.group(1)), html)
+    html = re.sub(r'href="(?:%s)?/"' % B, 'href="%s/"' % SITE, html)
 
     script = shim() + '\n' + flatten_js()
     tag = '\n<script>\n(function(){\n' + script + '\n})();\n</script>\n'
-    html = re.sub(r'\s*<script type="module" src="/assets/js/main.js"></script>',
+    html = re.sub(r'\s*<script type="module" src="(?:%s)?/assets/js/main.js"></script>' % B,
                   lambda _m: tag, html)
 
     html = html.replace('<title>', '<title>[离线单文件] ')
