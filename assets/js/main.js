@@ -110,8 +110,8 @@ if (sbModal) {
   const sbTitle = document.getElementById('sb-modal-title');
   const sbClose = document.getElementById('sb-close');
   const META = {
-    'content-review': { product: 'review', title: 'Content QC Dev Platform · 产品交互 Demo · Mock 数据', caseUrl: '/work/content-review/' },
-    'creator-match':  { product: 'match',  title: 'KOL Recommend System · 本地 Demo · 样例数据', caseUrl: '/work/creator-match/' },
+    'content-review': { product: 'review', title: 'Content QC Dev Platform · 产品交互 Demo · Mock 数据', caseUrl: '/Personal_Portfolio_2D/work/content-review/' },
+    'creator-match':  { product: 'match',  title: 'KOL Recommend System · 本地 Demo · 样例数据', caseUrl: '/Personal_Portfolio_2D/work/creator-match/' },
   };
   let mountedKey = null, lastTrigger = null;
   const closeSb = () => { sbModal.hidden = true; lastTrigger && lastTrigger.focus(); };
@@ -168,17 +168,17 @@ if (pdModal) {
 
 /* ---- career detail: 大弹窗查看完整经历 ---- */
 const EXP = {
-  p1: { n: '01 / 03', org: '阳狮集团', role: 'Senior Media Executive / AIPM', logo: '/assets/icons/logo-publicis.png',
+  p1: { n: '01 / 03', org: '阳狮集团', role: 'Senior Media Executive / AIPM', logo: '/Personal_Portfolio_2D/assets/icons/logo-publicis.png',
     span: '2024.09 — 至今', sub: '深入探索 AI · 从投放痛点出发独立完成两套 AI 系统 0-1 落地 · 服务宝洁汰渍全平台 KOL 营销，业务实操与 AI 产品开发深度结合', items: [
     '<b>全链路投放闭环操盘</b> — 统筹达人筛选、商务 BD、内容风控、投放复盘全流程，月均 200+ 博主投放、月均消耗 100W+；从重复作业中提炼审核、匹配两大痛点，输出产品需求驱动 AI 系统搭建',
     '<b>AI 产品独立设计落地</b> — 搭建 RAG 知识库 + 分层 Prompt 审核系统，统一多品牌合规标准；对接飞瓜、MCN 多源 API 完成达人数据建模，搭建场景化匹配引擎与人工评分迭代闭环',
     '<b>投放效果优化</b> — 联动品牌与投流团队校准内容卖点，实现进店率 15%+、CPUV &lt; 15，月度爆文率 40%+',
     '<b>MCN 资源与项目管理</b> — 对接和管理 50+ MCN 机构，完成年框谈判、合规入库、合同签署等流程；涵盖黎子安、老爸评测、中国新闻网等优质博主资源'] },
-  bf: { n: '02 / 03', org: '蓝色光标', role: '高级客户执行', logo: '/assets/icons/logo-bluefocus.png',
+  bf: { n: '02 / 03', org: '蓝色光标', role: '高级客户执行', logo: '/Personal_Portfolio_2D/assets/icons/logo-bluefocus.png',
     span: '2023.04 — 2024.07', sub: '初识 AI · 操盘头部 KOL 全案，识别自动化工具核心诉求 · 脉动、简爱品牌百万级达人投放，深耕头部 KOL 全域 Campaign 全案落地', items: [
     '<b>头部 KOL 全案操盘</b> — 承接何同学等 TOP 级达人多平台打包投放，独立完成商务议价、内容共创、跨部门协同、投放管控全流程；曝光与互动数据超额达成品牌目标 200%，沉淀头部达人合作 SOP 与内容风控标准',
     '<b>批量投放流程标准化</b> — 落地多品牌并行投放 SOP，识别人工筛选与素材复核的重复低效问题，明确自动化工具的核心业务诉求，为后续 AI 系统建设提供需求输入'] },
-  ml: { n: '03 / 03', org: '茉莉数科集团', role: '客户执行', logo: '/assets/icons/logo-moli.png',
+  ml: { n: '03 / 03', org: '茉莉数科集团', role: '客户执行', logo: '/Personal_Portfolio_2D/assets/icons/logo-moli.png',
     span: '2021.11 — 2023.03', sub: '内容 + 投放 · 抖音官号全链路运营与数据驱动迭代 · 服务宝洁潘婷、飘柔品牌，完整负责品牌官方抖音账号运营全链路', items: [
     '<b>抖音官号内容统筹</b> — 闭环供应商筛选、演员对接、线下拍摄、成片审核交付全流程，搭建短视频内容合规校验清单，统一品牌内容输出标准',
     '<b>达人投放执行</b> — 完成达人推荐、排期、内容审核、发布跟进全链路落地',

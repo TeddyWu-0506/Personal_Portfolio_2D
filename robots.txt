@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /api/
 
-Sitemap: https://teddywu-0506.github.io/sitemap.xml
+Sitemap: https://teddywu-0506.github.io/Personal_Portfolio_2D/sitemap.xml

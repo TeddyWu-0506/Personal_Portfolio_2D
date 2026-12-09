@@ -88,7 +88,7 @@ export function mountDemo(host) {
       track('demo_start', { product: 'match', input_type: brief.refId ? 'reference_creator' : 'brief', source });
       actions.querySelector('[data-act=run]').setAttribute('aria-busy', 'true');
       try {
-        const list = window.__CREATORS__ || (await loadJSON('/assets/data/creators.json'));
+        const list = window.__CREATORS__ || (await loadJSON('/Personal_Portfolio_2D/assets/data/creators.json'));
         const rr = await runMatch(brief, list, setStep);
         if (rr.error) { result.innerHTML = stateHTML.error(rr.error); log('rejected'); return; }
         renderMatch(result, rr, host);
@@ -115,7 +115,7 @@ export function mountDemo(host) {
       if (q.get('run') === '1') setTimeout(run, 200);
     };
 
-    loadJSON('/assets/data/creators.json')
+    loadJSON('/Personal_Portfolio_2D/assets/data/creators.json')
       .then((list) => {
         window.__CREATORS__ = list;
         form.querySelector('#mt-cat').innerHTML = categories(list).map((c, i) => `<option${i ? '' : ' selected'}>${esc(c)}</option>`).join('');

@@ -4,25 +4,25 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>达人推荐系统 · AI KOL Recommend System — 从投放 brief 到可解释的候选池 · Teddy Wu</title>
 <meta name="description" content="达人自动化推荐系统。选号 30min→5min、中选率 30%→50%（口径见页内）。填一份 brief 即可试用在线 demo。">
-<link rel="canonical" href="https://teddywu-0506.github.io/work/creator-match/">
+<link rel="canonical" href="https://teddywu-0506.github.io/Personal_Portfolio_2D/work/creator-match/">
 <meta property="og:type" content="article"><meta property="og:locale" content="zh_CN">
-<meta property="og:title" content="达人推荐系统 · AI KOL Recommend System — 从投放 brief 到可解释的候选池 · Teddy Wu"><meta property="og:description" content="达人自动化推荐系统。选号 30min→5min、中选率 30%→50%（口径见页内）。填一份 brief 即可试用在线 demo。"><meta property="og:url" content="https://teddywu-0506.github.io/work/creator-match/">
-<meta property="og:image" content="https://teddywu-0506.github.io/assets/img/og-match.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="达人推荐系统 · AI KOL Recommend System — 从投放 brief 到可解释的候选池 · Teddy Wu">
+<meta property="og:title" content="达人推荐系统 · AI KOL Recommend System — 从投放 brief 到可解释的候选池 · Teddy Wu"><meta property="og:description" content="达人自动化推荐系统。选号 30min→5min、中选率 30%→50%（口径见页内）。填一份 brief 即可试用在线 demo。"><meta property="og:url" content="https://teddywu-0506.github.io/Personal_Portfolio_2D/work/creator-match/">
+<meta property="og:image" content="https://teddywu-0506.github.io/Personal_Portfolio_2D/assets/img/og-match.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="达人推荐系统 · AI KOL Recommend System — 从投放 brief 到可解释的候选池 · Teddy Wu">
 <meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#F2F0EA">
-<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
-<link rel="stylesheet" href="/assets/css/site.css">
+<link rel="icon" href="/Personal_Portfolio_2D/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/Personal_Portfolio_2D/assets/icons/apple-touch-icon.png">
+<link rel="stylesheet" href="/Personal_Portfolio_2D/assets/css/site.css">
 <script>document.documentElement.className='js'</script>
 </head>
 <body class="doc">
 <header class="doc-head" data-theme="paper">
-  <a class="brand" href="/"><span class="brand-mark">TW</span><span class="brand-rule" aria-hidden="true"></span><span class="brand-sub">Product Dossier</span></a>
-  <nav class="nav" aria-label="页面导航"><a href="/#story">← 返回作品台</a><a href="/profile/">履历</a><a href="/#contact">联系</a></nav>
+  <a class="brand" href="/Personal_Portfolio_2D/"><span class="brand-mark">TW</span><span class="brand-rule" aria-hidden="true"></span><span class="brand-sub">Product Dossier</span></a>
+  <nav class="nav" aria-label="页面导航"><a href="/Personal_Portfolio_2D/#story">← 返回作品台</a><a href="/Personal_Portfolio_2D/profile/">履历</a><a href="/Personal_Portfolio_2D/#contact">联系</a></nav>
 </header>
 <main class="doc-main">
 
 <section class="doc-hero">
-  <div><a class="back" href="/#story">← 返回作品台</a>
+  <div><a class="back" href="/Personal_Portfolio_2D/#story">← 返回作品台</a>
     <p class="kicker">SELECTED WORK 02 · 2026</p>
     <h1 class="product-name" style="margin:14px 0 6px">KOL Recommend System</h1>
     <p class="work-cn-name">达人推荐系统</p></div>
@@ -59,7 +59,7 @@
   <div class="dec"><div class="dec-item"><div><p class="dec-q">数据更新滞后，候选池整体不可用</p></div><div class="dec-a"><p>某次大促前给出的名单，有三位达人报价已上调 40% 以上。系统没错，是数据源过期。但品牌方只会记住「你给的名单不行」。</p><p><strong>怎么改：</strong>给每条结果加数据新鲜度标记。过期数据现在会明确降级为「需人工核实」，而不是安静地出现在候选池里。</p></div></div><div class="dec-item"><div><p class="dec-q">AI 把「学生党」打成「职场」</p></div><div class="dec-a"><p>初期错误率不低，而且错得很有规律：平台类目本身就混，模型照着学就一起混。</p><p><strong>怎么改：</strong>前两周所有打标全部人工复核，把错误样本单独攒成一份对照集。这份对照集后来成了我定义字段口径的依据。</p></div></div><div class="dec-item"><div><p class="dec-q">蒲公英标签与自建标签冲突</p></div><div class="dec-a"><p>同一位达人在蒲公英是「美妆」，在自建体系里是「个护」。合并去重时同一人出现两次，分数还不一样。</p><p><strong>怎么改：</strong>明确自建字段为唯一真源，平台字段只做原始来源、不参与排序。这个决定让数据接入变慢，但让结果可解释。</p></div></div></div>
   <div class="prose" style="grid-column:1/-1"><p style="margin-top:26px"><strong>下一步：</strong>把报价与档期接实时源；以及把「参考达人 → 相似达人」这条链路补上多模态输入（截图 / 主页解析）。现在这个 demo 里没有那部分，我不会假装它有。</p></div></div></section>
 <footer style="display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding:24px 0 40px;border-top:1px solid var(--border);font-family:var(--f-mono);font-size:var(--micro);letter-spacing:.05em;text-transform:uppercase;color:var(--text-quiet)">
-  <span>© 2026 Teddy Wu</span><span>本地演示 · 样例数据</span><span><a href="/#contact" style="border-bottom:1px solid currentColor">联系 →</a></span>
+  <span>© 2026 Teddy Wu</span><span>本地演示 · 样例数据</span><span><a href="/Personal_Portfolio_2D/#contact" style="border-bottom:1px solid currentColor">联系 →</a></span>
 </footer>
 </main>
 <script type="module">

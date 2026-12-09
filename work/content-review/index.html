@@ -4,25 +4,25 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>内容审核系统 · AI Content QC System — 把品牌规则变成机器能执行的工作 · Teddy Wu</title>
 <meta name="description" content="达人内容 AI 审核系统。单条审核 10min→3min（口径见页内）。粘贴稿件即可试用，含规则命中、置信度与人工兜底。">
-<link rel="canonical" href="https://teddywu-0506.github.io/work/content-review/">
+<link rel="canonical" href="https://teddywu-0506.github.io/Personal_Portfolio_2D/work/content-review/">
 <meta property="og:type" content="article"><meta property="og:locale" content="zh_CN">
-<meta property="og:title" content="内容审核系统 · AI Content QC System — 把品牌规则变成机器能执行的工作 · Teddy Wu"><meta property="og:description" content="达人内容 AI 审核系统。单条审核 10min→3min（口径见页内）。粘贴稿件即可试用，含规则命中、置信度与人工兜底。"><meta property="og:url" content="https://teddywu-0506.github.io/work/content-review/">
-<meta property="og:image" content="https://teddywu-0506.github.io/assets/img/og-review.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="内容审核系统 · AI Content QC System — 把品牌规则变成机器能执行的工作 · Teddy Wu">
+<meta property="og:title" content="内容审核系统 · AI Content QC System — 把品牌规则变成机器能执行的工作 · Teddy Wu"><meta property="og:description" content="达人内容 AI 审核系统。单条审核 10min→3min（口径见页内）。粘贴稿件即可试用，含规则命中、置信度与人工兜底。"><meta property="og:url" content="https://teddywu-0506.github.io/Personal_Portfolio_2D/work/content-review/">
+<meta property="og:image" content="https://teddywu-0506.github.io/Personal_Portfolio_2D/assets/img/og-review.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="内容审核系统 · AI Content QC System — 把品牌规则变成机器能执行的工作 · Teddy Wu">
 <meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#F2F0EA">
-<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
-<link rel="stylesheet" href="/assets/css/site.css">
+<link rel="icon" href="/Personal_Portfolio_2D/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/Personal_Portfolio_2D/assets/icons/apple-touch-icon.png">
+<link rel="stylesheet" href="/Personal_Portfolio_2D/assets/css/site.css">
 <script>document.documentElement.className='js'</script>
 </head>
 <body class="doc">
 <header class="doc-head" data-theme="paper">
-  <a class="brand" href="/"><span class="brand-mark">TW</span><span class="brand-rule" aria-hidden="true"></span><span class="brand-sub">Product Dossier</span></a>
-  <nav class="nav" aria-label="页面导航"><a href="/#story">← 返回作品台</a><a href="/profile/">履历</a><a href="/#contact">联系</a></nav>
+  <a class="brand" href="/Personal_Portfolio_2D/"><span class="brand-mark">TW</span><span class="brand-rule" aria-hidden="true"></span><span class="brand-sub">Product Dossier</span></a>
+  <nav class="nav" aria-label="页面导航"><a href="/Personal_Portfolio_2D/#story">← 返回作品台</a><a href="/Personal_Portfolio_2D/profile/">履历</a><a href="/Personal_Portfolio_2D/#contact">联系</a></nav>
 </header>
 <main class="doc-main">
 
 <section class="doc-hero">
-  <div><a class="back" href="/#story">← 返回作品台</a>
+  <div><a class="back" href="/Personal_Portfolio_2D/#story">← 返回作品台</a>
     <p class="kicker">SELECTED WORK 01 · 2026</p>
     <h1 class="product-name" style="margin:14px 0 6px">Content QC System</h1>
     <p class="work-cn-name">内容审核系统</p></div>
@@ -59,7 +59,7 @@
   <div class="dec"><div class="dec-item"><div><p class="dec-q">品牌改名后，规则全失效</p></div><div class="dec-a"><p>汰渍一个子系列更名，规则库里的 product 精确名没同步，两周内漏检 30 多条稿件——而且系统报的是「通过」。这是最危险的一类故障：不是报错，是假通过。</p><p><strong>怎么改：</strong>产品名改为必填精确匹配项，并加入每周从品牌 brief 文档自动同步的任务；同时把「规则库未命中」从通过改为转人工。</p></div></div><div class="dec-item"><div><p class="dec-q">「温和」被判成违规词</p></div><div class="dec-a"><p>早期用一份通用绝对化词表，把洗护类目里合规的「温和不刺激」也拦了。返稿量一度上升，品牌方开始质疑系统。</p><p><strong>怎么改：</strong>词表按类目拆分，洗护类目单独维护白名单。这件事教会我：规则库的粒度就是产品的准确率。</p></div></div><div class="dec-item"><div><p class="dec-q">冷启动品牌根本不能用</p></div><div class="dec-a"><p>新品牌规则不足 40 条时，检索噪声大于信号，召回率只有 61%，给出的意见比人工更不可靠。</p><p><strong>怎么改：</strong>当前处理是硬阈值：规则数不足 40 条的品牌直接走人工，不进模型。这个限制我写进了产品说明，没有藏起来。</p></div></div></div>
   <div class="prose" style="grid-column:1/-1"><p style="margin-top:26px"><strong>下一步：</strong>多品牌规则冲突的仲裁机制还没做——当同一位达人同时服务两个品牌、且红线不一致时，系统现在只会挑一条。我倾向于先做人工仲裁队列，把决策样本攒够再谈自动化。</p></div></div></section>
 <footer style="display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding:24px 0 40px;border-top:1px solid var(--border);font-family:var(--f-mono);font-size:var(--micro);letter-spacing:.05em;text-transform:uppercase;color:var(--text-quiet)">
-  <span>© 2026 Teddy Wu</span><span>本地演示 · 样例数据</span><span><a href="/#contact" style="border-bottom:1px solid currentColor">联系 →</a></span>
+  <span>© 2026 Teddy Wu</span><span>本地演示 · 样例数据</span><span><a href="/Personal_Portfolio_2D/#contact" style="border-bottom:1px solid currentColor">联系 →</a></span>
 </footer>
 </main>
 <script type="module">
